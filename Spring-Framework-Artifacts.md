@@ -24,14 +24,14 @@ The Spring Framework publishes GA (general availability) versions to [Maven Cent
 <dependency>
     <groupId>org.springframework</groupId>
     <artifactId>spring-context</artifactId>
-    <version>6.0.10</version>
+    <version>6.1.4</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```groovy
-implementation 'org.springframework:spring-context:6.0.10'
+implementation 'org.springframework:spring-context:6.1.4'
 ```
 
 ## Spring Repositories
@@ -40,7 +40,7 @@ Snapshot, milestone, and release candidate versions are published to an [Artifac
 
 ### Snapshots
 
-Add the following to resolve snapshot versions – for example, `6.1.0-SNAPSHOT`:
+Add the following to resolve snapshot versions – for example, `6.1.5-SNAPSHOT`:
 
 #### Maven
 
@@ -60,7 +60,7 @@ Add the following to resolve snapshot versions – for example, `6.1.0-SNAPSHOT`
 <dependency>
     <groupId>org.springframework</groupId>
     <artifactId>spring-context</artifactId>
-    <version>6.1.0-SNAPSHOT</version>
+    <version>6.1.5-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -77,13 +77,13 @@ repositories {
 ...
 
 dependencies {
-    implementation 'org.springframework:spring-context:6.1.0-SNAPSHOT'
+    implementation 'org.springframework:spring-context:6.1.5-SNAPSHOT'
 }
 ```
 
 ### Milestones and Release Candidates
 
-Add the following to resolve milestone and RC versions – for example, `6.1.0-M2` or `6.1.0-RC1`:
+Add the following to resolve milestone and RC versions – for example, `6.2.0-M1` or `6.2.0-RC1`:
 
 #### Maven
 
@@ -103,7 +103,7 @@ Add the following to resolve milestone and RC versions – for example, `6.1.0-M
 <dependency>
     <groupId>org.springframework</groupId>
     <artifactId>spring-context</artifactId>
-    <version>6.1.0-M2</version>
+    <version>6.2.0-M1</version>
 </dependency>
 ```
 
@@ -120,7 +120,7 @@ repositories {
 ...
 
 dependencies {
-    implementation 'org.springframework:spring-context:6.1.0-M2'
+    implementation 'org.springframework:spring-context:6.2.0-M1'
 }
 ```
 
