@@ -3,9 +3,9 @@
 ### Core Container
 
 * Revised lifecycle phases and default timeouts; see [32152](https://github.com/spring-projects/spring-framework/issues/32152).
-* Revised locking in the core container; see [23501](https://github.com/spring-projects/spring-framework/issues/23501).
-* Support for background initialization of specific beans; see [13410](https://github.com/spring-projects/spring-framework/issues/13410) and [19487](https://github.com/spring-projects/spring-framework/issues/19487).
-* Shortcut resolution when parameter name (or `@Qualifier` value) matches bean name; see [28122](https://github.com/spring-projects/spring-framework/issues/28122) and [17677](https://github.com/spring-projects/spring-framework/issues/17677).
+* Lenient locking in the core container; see [23501](https://github.com/spring-projects/spring-framework/issues/23501).
+* Background initialization of specific beans via `@Bean(bootstrap = BACKGROUND)`; see [13410](https://github.com/spring-projects/spring-framework/issues/13410) and [19487](https://github.com/spring-projects/spring-framework/issues/19487).
+* Fast shortcut autowiring when parameter name (or `@Qualifier` value) matches bean name; see [28122](https://github.com/spring-projects/spring-framework/issues/28122) and [17677](https://github.com/spring-projects/spring-framework/issues/17677).
 * Fallback bean definitions, with `@Fallback` as companion of `@Primary`; see [26241](https://github.com/spring-projects/spring-framework/issues/26241).
 * Bean definitions with qualifier enforcement, based on `defaultCandidate=false` flag; see [26528](https://github.com/spring-projects/spring-framework/issues/26528).
 * Revised generic type matching; see [30079](https://github.com/spring-projects/spring-framework/pull/30079) and [20727](https://github.com/spring-projects/spring-framework/issues/20727).
