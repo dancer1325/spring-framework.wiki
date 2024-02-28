@@ -1,3 +1,35 @@
+## What's New in Version 6.2
+
+### Core Container
+
+* Revised lifecycle phases and default timeouts; see [32152](https://github.com/spring-projects/spring-framework/issues/32152).
+* Revised locking in the core container; see [23501](https://github.com/spring-projects/spring-framework/issues/23501).
+* Support for background initialization of specific beans; see [13410](https://github.com/spring-projects/spring-framework/issues/13410) and [19487](https://github.com/spring-projects/spring-framework/issues/19487).
+* Shortcut resolution when parameter name (or `@Qualifier` value) matches bean name; see [28122](https://github.com/spring-projects/spring-framework/issues/28122) and [17677](https://github.com/spring-projects/spring-framework/issues/17677).
+* Fallback bean definitions, with `@Fallback` as companion of `@Primary`; see [26241](https://github.com/spring-projects/spring-framework/issues/26241).
+* Bean definitions with qualifier enforcement, based on `defaultCandidate=false` flag; see [26528](https://github.com/spring-projects/spring-framework/issues/26528).
+* Revised generic type matching; see [30079](https://github.com/spring-projects/spring-framework/pull/30079) and [20727](https://github.com/spring-projects/spring-framework/issues/20727).
+* Escaping prefix and separator in property placeholders; see [9628](https://github.com/spring-projects/spring-framework/issues/9628).
+
+### Data Access and Transactions
+
+* Backticks for quoted SQL identifiers; see [31944](https://github.com/spring-projects/spring-framework/issues/31944) and [32285](https://github.com/spring-projects/spring-framework/issues/32285).
+* Configuration of connection URL via `EmbeddedDatabaseBuilder`; see [21160](https://github.com/spring-projects/spring-framework/issues/21160).
+
+### Web Applications
+
+* Optimized request predicate execution for router functions; see [32245](https://github.com/spring-projects/spring-framework/issues/32245).
+
+### Messaging Applications
+
+* First-class virtual thread support for JMS `DefaultMessageListenerContainer`; see [32252](https://github.com/spring-projects/spring-framework/issues/32252).
+* JMS `DefaultMessageListenerContainer` scales up as well as down with its default executor, based on revised `idleReceivesPerTaskLimit` semantics; see [32260](https://github.com/spring-projects/spring-framework/issues/32260).
+
+### Testing
+
+* Improved JSONPath support; see [31651](https://github.com/spring-projects/spring-framework/issues/31651) and [31653](https://github.com/spring-projects/spring-framework/issues/31653).
+
+
 ## What's New in Version 6.1
 
 ### Core Container
