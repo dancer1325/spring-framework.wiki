@@ -13,6 +13,7 @@
 
 ### Data Access and Transactions
 
+* Initial support for JPA 3.2; see [31157](https://github.com/spring-projects/spring-framework/issues/31157).
 * Backticks for quoted SQL identifiers; see [31944](https://github.com/spring-projects/spring-framework/issues/31944) and [32285](https://github.com/spring-projects/spring-framework/issues/32285).
 * Configuration of connection URL via `EmbeddedDatabaseBuilder`; see [21160](https://github.com/spring-projects/spring-framework/issues/21160).
 
