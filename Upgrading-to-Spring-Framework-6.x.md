@@ -1,5 +1,11 @@
 _This page provides guidance on upgrading to Spring Framework 6.x._
 
+## Upgrading to Version 6.2
+
+### Removed APIs
+
+Several deprecated classes, constructors, and methods have been removed across the code base. See [30608](https://github.com/spring-projects/spring-framework/issues/30608).
+
 ## Upgrading to Version 6.1
 
 ### Baseline upgrades
