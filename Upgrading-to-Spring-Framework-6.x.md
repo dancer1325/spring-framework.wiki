@@ -6,6 +6,12 @@ _This page provides guidance on upgrading to Spring Framework 6.x._
 
 Several deprecated classes, constructors, and methods have been removed across the code base. See [30608](https://github.com/spring-projects/spring-framework/issues/30608).
 
+### Autowiring Algorithm
+
+6.2 comes with a slightly revised autowiring algorithm where among a set of candidate beans that match by type, parameter name matches and `@Qualifier("...")` matches (against the target bean name) overrule `@jakarta.annotation.Priority` ranking whereas they were previously checked the other way around. That said, since we do not recommend mixing and matching those qualification mechanisms and generally do not recommend `@Priority` for identifying single candidates (rather just for ranking multiple candidates in an injected collection), we do not expect common regressions here. Note that `@Primary` beans always come first (and as a side note, 6.2 introduces the notion of `@Fallback` beans as well).
+
+6.2 also comes with deeper generic type matching. If an injection point that previously matched does not match anymore, double-check your generic signatures at that injection point (e.g. your constructor argument) and for the bean type on the bean definition (e.g. the return type of your `@Bean` method). Spring is effectively less lenient in accepting fallback matches now, insisting on the resolvable part of the type signature to match even if the remaining part is leniently accepted with unresolvable type variables or wildcards.
+
 ## Upgrading to Version 6.1
 
 ### Baseline upgrades
