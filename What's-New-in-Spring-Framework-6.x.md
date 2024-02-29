@@ -28,6 +28,7 @@
 
 ### Testing
 
+* Servlet 6.1 support in Spring's Servlet API mocks (while retaining Servlet 6.0 compatibility); see [31159](https://github.com/spring-projects/spring-framework/issues/31159).
 * Improved JSONPath support; see [31651](https://github.com/spring-projects/spring-framework/issues/31651) and [31653](https://github.com/spring-projects/spring-framework/issues/31653).
 
 
