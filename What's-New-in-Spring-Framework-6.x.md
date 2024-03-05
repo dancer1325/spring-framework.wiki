@@ -13,6 +13,7 @@
 
 ### Data Access and Transactions
 
+* Configurable default rollback rules, including `rollbackOn` attribute on `@EnableTransactionManagement`; see [23473](https://github.com/spring-projects/spring-framework/issues/23473).
 * Savepoint callbacks on `TransactionSynchronization`; see [30509](https://github.com/spring-projects/spring-framework/issues/30509).
 * Initial support for JPA 3.2; see [31157](https://github.com/spring-projects/spring-framework/issues/31157).
 * Backticks for quoted SQL identifiers; see [31944](https://github.com/spring-projects/spring-framework/issues/31944) and [32285](https://github.com/spring-projects/spring-framework/issues/32285).
