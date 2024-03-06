@@ -4,7 +4,7 @@
 
 * Revised lifecycle phases and default timeouts; see [32152](https://github.com/spring-projects/spring-framework/issues/32152).
 * Lenient locking in the core container; see [23501](https://github.com/spring-projects/spring-framework/issues/23501).
-* Background initialization of specific beans via `@Bean(bootstrap = BACKGROUND)`; see [13410](https://github.com/spring-projects/spring-framework/issues/13410) and [19487](https://github.com/spring-projects/spring-framework/issues/19487).
+* Background initialization of specific beans via `@Bean(bootstrap=BACKGROUND)`; see [13410](https://github.com/spring-projects/spring-framework/issues/13410) and [19487](https://github.com/spring-projects/spring-framework/issues/19487).
 * Fast shortcut autowiring when parameter name (or `@Qualifier` value) matches bean name; see [28122](https://github.com/spring-projects/spring-framework/issues/28122) and [17677](https://github.com/spring-projects/spring-framework/issues/17677).
 * Fallback bean definitions, with `@Fallback` as companion of `@Primary`; see [26241](https://github.com/spring-projects/spring-framework/issues/26241).
 * Bean definitions with qualifier enforcement, based on `defaultCandidate=false` flag; see [26528](https://github.com/spring-projects/spring-framework/issues/26528).
@@ -14,7 +14,7 @@
 ### Data Access and Transactions
 
 * Configurable default rollback rules, including `rollbackOn` attribute on `@EnableTransactionManagement`; see [23473](https://github.com/spring-projects/spring-framework/issues/23473).
-* Type-level `@Qualifier` annotations for transaction manager selection/overriding; see [24291](https://github.com/spring-projects/spring-framework/issues/24291).
+* Type-level `@Qualifier` annotations as a hint for default transaction manager selection; see [24291](https://github.com/spring-projects/spring-framework/issues/24291).
 * Savepoint callbacks on `TransactionSynchronization`; see [30509](https://github.com/spring-projects/spring-framework/issues/30509).
 * Initial support for JPA 3.2; see [31157](https://github.com/spring-projects/spring-framework/issues/31157).
 * Backticks for quoted SQL identifiers; see [31944](https://github.com/spring-projects/spring-framework/issues/31944) and [32285](https://github.com/spring-projects/spring-framework/issues/32285).
