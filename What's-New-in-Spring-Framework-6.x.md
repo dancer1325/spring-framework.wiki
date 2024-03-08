@@ -24,6 +24,7 @@
 
 ### Web Applications
 
+* Interception of RFC-7807 responses; see [31822](https://github.com/spring-projects/spring-framework/pull/31822).
 * Optimized request predicate execution for router functions; see [32245](https://github.com/spring-projects/spring-framework/issues/32245).
 
 ### Messaging Applications
