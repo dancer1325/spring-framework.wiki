@@ -4,7 +4,7 @@ _This page provides guidance on upgrading to Spring Framework 6.x._
 
 ### Removed APIs
 
-Several deprecated classes, constructors, and methods have been removed across the code base. See [30608](https://github.com/spring-projects/spring-framework/issues/30608).
+Several deprecated classes, constructors, and methods have been removed across the code base. See [30608](https://github.com/spring-projects/spring-framework/issues/30608) and [31492](https://github.com/spring-projects/spring-framework/issues/31492).
 
 ### Autowiring Algorithm
 
