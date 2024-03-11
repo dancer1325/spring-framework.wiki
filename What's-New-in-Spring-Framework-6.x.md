@@ -37,6 +37,7 @@
 
 * First-class mechanism for bean overriding in tests through `@TestBean` and `@Mockito(Spy)Bean`; see [29917](https://github.com/spring-projects/spring-framework/issues/29917).
 * Servlet 6.1 support in Spring's Servlet API mocks (while retaining Servlet 6.0 compatibility); see [31159](https://github.com/spring-projects/spring-framework/issues/31159).
+* Upgrade MockMvc to HtmlUnit 3.x; see [30392](https://github.com/spring-projects/spring-framework/issues/30392).
 * Improved JSONPath support; see [31651](https://github.com/spring-projects/spring-framework/issues/31651) and [31653](https://github.com/spring-projects/spring-framework/issues/31653).
 
 
