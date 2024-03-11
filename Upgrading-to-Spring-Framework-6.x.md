@@ -16,6 +16,12 @@ Several deprecated classes, constructors, and methods have been removed across t
 
 The JMS `DefaultMessageListenerContainer` comes with revised `idleReceivesPerTaskLimit` semantics when using its default executor: Core threads always stay alive now, with only surplus consumers (between `concurrentConsumers` and `maxConcurrentConsumers`) timing out after the specified number of idle receives. Only in combination with a `maxMessagesPerTask` does `idleReceivesPerTaskLimit` have an effect on core consumers as well, as inferred for an external thread pool for dynamic rescheduling of all consumer tasks.
 
+### HtmlUnit
+
+Support for HtmlUnit has moved to a new major release that requires some changes when upgrading, see [Migrating from HtmlUnit 2.x.x to HtmlUnit 3.x.x](https://htmlunit.sourceforge.io/migration.html) for additional details.
+
+If you are using HtmlUnit with Selenium, please note that the coordinates of the driver have changed and now matches the Selenium version that you use: `org.seleniumhq.selenium:htmlunit3-driver:X.Y.Z` where `X.Y.Z` is your Selenium version.
+
 ## Upgrading to Version 6.1
 
 ### Baseline upgrades
