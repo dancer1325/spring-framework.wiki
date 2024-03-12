@@ -22,7 +22,7 @@ Support for HtmlUnit has moved to a new major release that requires some changes
 
 If you are using HtmlUnit with Selenium, please note that the coordinates of the driver have changed, and the version now matches the Selenium version: `org.seleniumhq.selenium:htmlunit3-driver:X.Y.Z`, where `X.Y.Z` is your Selenium version.
 
-### Conditional `@ComponentScan`
+### Conditional @ComponentScan
 
 Component scanning happens early in the `BeanFactory` initialization and, as such, is not suitable to be guarded by a condition that is evaluated late. We now fail hard if you use `@ComponentScan` with a `REGISTER_BEAN` condition (such as Spring Boot's `@ConditionalOnBean`).
 
