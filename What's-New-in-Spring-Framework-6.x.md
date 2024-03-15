@@ -8,10 +8,12 @@
 * Faster component scanning for multiple scan operations through local root directory and jar caching; see [21190](https://github.com/spring-projects/spring-framework/issues/21190).
 * Background initialization of specific beans via `@Bean(bootstrap=BACKGROUND)`; see [13410](https://github.com/spring-projects/spring-framework/issues/13410) and [19487](https://github.com/spring-projects/spring-framework/issues/19487).
 * Fast shortcut autowiring when parameter name (or `@Qualifier` value) matches bean name; see [28122](https://github.com/spring-projects/spring-framework/issues/28122) and [17677](https://github.com/spring-projects/spring-framework/issues/17677).
+* Consistent generic type matching for nested/bounded/unresolvable type variables; see [30079](https://github.com/spring-projects/spring-framework/pull/30079), [22902](https://github.com/spring-projects/spring-framework/issues/22902) and [20727](https://github.com/spring-projects/spring-framework/issues/20727).
 * Fallback bean definitions, with `@Fallback` as companion of `@Primary`; see [26241](https://github.com/spring-projects/spring-framework/issues/26241).
 * Bean definitions with qualifier enforcement, based on `defaultCandidate=false` flag; see [26528](https://github.com/spring-projects/spring-framework/issues/26528).
-* Consistent generic type matching for nested/bounded/unresolvable type variables; see [30079](https://github.com/spring-projects/spring-framework/pull/30079), [22902](https://github.com/spring-projects/spring-framework/issues/22902) and [20727](https://github.com/spring-projects/spring-framework/issues/20727).
 * Escaping prefix and separator in property placeholders; see [9628](https://github.com/spring-projects/spring-framework/issues/9628).
+* Consistent `TaskDecorator` support among `TaskScheduler` variants; see [23755](https://github.com/spring-projects/spring-framework/issues/23755).
+* Consistent `ErrorHandler` support among `TaskScheduler` variants; see [32460](https://github.com/spring-projects/spring-framework/issues/32460).
 
 ### Data Access and Transactions
 
