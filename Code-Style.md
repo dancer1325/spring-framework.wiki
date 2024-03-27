@@ -238,7 +238,7 @@ Also make sure that the _not null_ condition comes first.
 
 ### Null Checks
 
-Use the `org.springframework.util.Assert.notNull` static method to check that a method argument is not `null` and throw an `IllegalArgumentException` otherwise. Format the exception message so that the name of the parameter comes first with its first character capitalized, followed by "_must not be null_". For instance
+Use the `org.springframework.util.Assert.notNull` static method to check that a method argument is not `null` and throw an `IllegalArgumentException` otherwise. Format the exception message so that the name of the parameter comes first with its first character capitalized, followed by "_must not be null_". For instance:
 
 ```java
 public void handle(Event event) {
@@ -247,7 +247,7 @@ public void handle(Event event) {
 }
 ```
 
-For other use cases, use the `org.springframework.util.Assert.state` static method to ensure a variable is not `null` and throw an `IllegalStateException` otherwise. Format the exception message so that the identifier related to the variable (name, type or description) comes first with its first character capitalized, followed by "_must not be null_". For instance
+For other use cases, use the `org.springframework.util.Assert.state` static method to ensure a variable is not `null` and throw an `IllegalStateException` otherwise. Format the exception message so that the identifier related to the variable (name, type or description) comes first with its first character capitalized, followed by "_must not be null_". For instance:
 
 ```java
 //...
@@ -255,6 +255,46 @@ Event event = ...
 Assert.state(event != null, "Event must not be null");
 //...
 ```
+
+### Null Safety of APIs and fields
+
+The null-safety of Spring Framework APIs and fields must be specified using [related annotations](https://docs.spring.io/spring-framework/reference/core/null-safety.html), and consistency is enforced at build-time via [NullAway](https://github.com/uber/NullAway).
+
+Packages are expected to enable non-null as the default in `package-info.java`:
+```java
+@NonNullApi
+@NonNullFields
+package org.springframework.core;
+```
+
+And nullable fields, return values and parameters are expected to be specified explicitly using `@Nullable`:
+```java
+@NonNullApi
+@NonNullFields
+package org.springframework.mypackage;
+```
+import org.springframework.lang.Nullable;
+
+public class MyClass {
+
+	@Nullable
+	private Class<?> nullableType;
+
+	public void setNullableType(@Nullable Class<?> nullableType) {
+		this.nullableType = nullableType;
+	}
+
+	@Nullable
+	public Class<?> getNullableType() {
+		return this.nullableType;
+	}
+}
+```
+
+Related guidelines:
+ - When overriding a method, null-safety annotations of the super method need to be specified on the overridden method unless you want to override null-safety.
+ - [`org.springframework.lang.Contract` annotation](https://docs.spring.io/spring-framework/docs/6.2.0-SNAPSHOT/javadoc-api/org/springframework/lang/Contract.html) can be used to specify some aspects of the method behavior depending on the arguments.
+ - Use `@SuppressWarnings("NullAway")` when NullAway triggers irrelevant errors, which can happen due to [NullAway bugs or missing features](https://github.com/uber/NullAway/issues) or when the analysis is not able to prove null-safety (can happen with lambdas).
 
 ### Use of @Override
 
