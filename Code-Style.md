@@ -269,10 +269,6 @@ package org.springframework.mypackage;
 
 And nullable fields, return values and parameters are expected to be specified explicitly using `@Nullable`:
 ```java
-@NonNullApi
-@NonNullFields
-package org.springframework.mypackage;
-```
 import org.springframework.lang.Nullable;
 
 public class MyClass {
