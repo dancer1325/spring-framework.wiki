@@ -238,13 +238,22 @@ Also make sure that the _not null_ condition comes first.
 
 ### Null Checks
 
-Use the `org.springframework.util.Assert.notNull` static method to check that a method argument is not `null`. Format the exception message so that the name of the parameter comes first with its first character capitalized, followed by "_must not be null_". For instance
+Use the `org.springframework.util.Assert.notNull` static method to check that a method argument is not `null` and throw an `IllegalArgumentException` otherwise. Format the exception message so that the name of the parameter comes first with its first character capitalized, followed by "_must not be null_". For instance
 
 ```java
 public void handle(Event event) {
     Assert.notNull(event, "Event must not be null");
     //...
 }
+```
+
+For other use cases, use the `org.springframework.util.Assert.state` static method to ensure a variable is not `null` and throw an `IllegalStateException` otherwise. Format the exception message so that the identifier related to the variable (name, type or description) comes first with its first character capitalized, followed by "_must not be null_". For instance
+
+```java
+//...
+Event event = ...
+Assert.state(event != null, "Event must not be null");
+//...
 ```
 
 ### Use of @Override
