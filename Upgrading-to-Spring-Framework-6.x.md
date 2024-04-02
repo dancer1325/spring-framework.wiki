@@ -16,6 +16,10 @@ Several deprecated classes, constructors, and methods have been removed across t
 
 Component scanning happens early in the `BeanFactory` initialization and, as such, is not suitable to be guarded by a condition that is evaluated late. We now fail hard if you use `@ComponentScan` with a `REGISTER_BEAN` condition (such as Spring Boot's `@ConditionalOnBean`).
 
+### Bean Definition Overriding
+
+We've made it more clear that bean definition overriding is discouraged in production code, and the container now logs at `INFO` level override. While not recommended, you can silence those logs by setting the `allowBeanDefinitionOverriding` flag to `true` on the bean factory or application context before it is refreshed.
+
 ### JMS DefaultMessageListenerContainer
 
 The JMS `DefaultMessageListenerContainer` comes with revised `idleReceivesPerTaskLimit` semantics when using its default executor: Core threads always stay alive now, with only surplus consumers (between `concurrentConsumers` and `maxConcurrentConsumers`) timing out after the specified number of idle receives. Only in combination with a `maxMessagesPerTask` does `idleReceivesPerTaskLimit` have an effect on core consumers as well, as inferred for an external thread pool for dynamic rescheduling of all consumer tasks.
