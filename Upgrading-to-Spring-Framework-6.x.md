@@ -18,7 +18,7 @@ Component scanning happens early in the `BeanFactory` initialization and, as suc
 
 ### Bean Definition Overriding
 
-We've made it more clear that bean definition overriding is discouraged in production code, and the container now logs at `INFO` level override. While not recommended, you can silence those logs by setting the `allowBeanDefinitionOverriding` flag to `true` on the bean factory or application context before it is refreshed.
+We've made it more clear that bean definition overriding is discouraged in production code, and the container now logs at `INFO` level each override. While not recommended, you can silence those logs by setting the `allowBeanDefinitionOverriding` flag to `true` on the bean factory or application context before it is refreshed.
 
 ### JMS DefaultMessageListenerContainer
 
