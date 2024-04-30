@@ -2,6 +2,12 @@ _This page provides guidance on upgrading to Spring Framework 6.x._
 
 ## Upgrading to Version 6.2
 
+### Baseline upgrades
+
+Spring Framework 6.2 raises its minimum requirements with the following libraries:
+
+* For GraalVM native image support only, Hibernate 6.5+ is now required.
+
 ### Removed APIs
 
 Several deprecated classes, constructors, and methods have been removed across the code base. See [30608](https://github.com/spring-projects/spring-framework/issues/30608) and [31492](https://github.com/spring-projects/spring-framework/issues/31492).
