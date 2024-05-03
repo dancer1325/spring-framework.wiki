@@ -36,6 +36,10 @@ Support for HtmlUnit has moved to a new major release that requires some changes
 
 If you are using HtmlUnit with Selenium, please note that the coordinates of the driver have changed, and the version now matches the Selenium version: `org.seleniumhq.selenium:htmlunit3-driver:X.Y.Z`, where `X.Y.Z` is your Selenium version.
 
+### WebJars Support
+
+`org.webjars:webjars-locator-core` support implemented in `WebJarsResourceResolver` is deprecated due to efficiency issues as of Spring Framework 6.2 and is superseded by `org.webjars:webjars-locator-lite` support implemented in `LiteWebJarsResourceResolver`.
+
 ## Upgrading to Version 6.1
 
 ### Baseline upgrades
