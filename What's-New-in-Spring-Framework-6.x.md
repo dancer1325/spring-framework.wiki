@@ -27,10 +27,10 @@
 ### Web Applications
 
 * Interception of RFC-7807 responses; see [31822](https://github.com/spring-projects/spring-framework/pull/31822).
-* Optimized request predicate execution for router functions; see [32245](https://github.com/spring-projects/spring-framework/issues/32245).
 * Web support for YAML via Jackson; see [32345](https://github.com/spring-projects/spring-framework/pull/32345).
 * Efficient webjars version resolution via `webjars-locator-lite`; see [27619](https://github.com/spring-projects/spring-framework/issues/27619).
-* New URL parser; see [32513](https://github.com/spring-projects/spring-framework/issues/32513)
+* Optimized request predicate execution for router functions; see [32245](https://github.com/spring-projects/spring-framework/issues/32245).
+* New URL parser for `UriComponentsBuilder` etc.; see [32513](https://github.com/spring-projects/spring-framework/issues/32513).
 
 ### Messaging Applications
 
@@ -42,7 +42,7 @@
 * First-class mechanism for bean overriding in tests through `@TestBean` and `@Mockito(Spy)Bean`; see [29917](https://github.com/spring-projects/spring-framework/issues/29917).
 * Servlet 6.1 support in Spring's Servlet API mocks (while retaining Servlet 6.0 compatibility); see [31159](https://github.com/spring-projects/spring-framework/issues/31159).
 * AssertJ support for MockMvc; see [21178](https://github.com/spring-projects/spring-framework/issues/21178).
-* HtmlUnit 3 support for MockMvc; see [30392](https://github.com/spring-projects/spring-framework/issues/30392).
+* HtmlUnit 3.x/4.x support for MockMvc; see [30392](https://github.com/spring-projects/spring-framework/issues/30392).
 * Improved JSONPath support; see [31651](https://github.com/spring-projects/spring-framework/issues/31651) and [31653](https://github.com/spring-projects/spring-framework/issues/31653).
 * Testing support for WebMvc.fn; see [30477](https://github.com/spring-projects/spring-framework/issues/30477)
 
