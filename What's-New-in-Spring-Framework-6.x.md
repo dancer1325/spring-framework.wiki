@@ -57,6 +57,7 @@
 * Lifecycle integrated [pause/resume capability](https://github.com/spring-projects/spring-framework/issues/30831) and [parallel graceful shutdown](https://github.com/spring-projects/spring-framework/issues/27090) for `ThreadPoolTaskExecutor` and `ThreadPoolTaskScheduler` as well as `SimpleAsyncTaskScheduler`.
 * A `-Dspring.context.exit=onRefresh` option is available with AppCDS training runs as the main use-case; see [31595](https://github.com/spring-projects/spring-framework/issues/31595).
 * Reachability metadata contribution improvements, preparing for upcoming GraalVM changes: missing reachability metadata will be soon reported as runtime exceptions for better developer experience. See [31213](https://github.com/spring-projects/spring-framework/issues/31213)
+* New `ModuleResource`: `Resource` implementation for `java.lang.Module` resolution, performing `getInputStream()` access via `Module.getResourceAsStream`.
 * Async/reactive destroy methods (e.g. on R2DBC `ConnectionFactory`); see [26691](https://github.com/spring-projects/spring-framework/issues/26991).
 * Async/reactive cacheable methods, including corresponding support in the `Cache` interface and in `CaffeineCacheManager`; see [17559](https://github.com/spring-projects/spring-framework/issues/17559) and [17920](https://github.com/spring-projects/spring-framework/issues/17920).
 * Reactive `@Scheduled` methods (including Kotlin coroutines); see [22924](https://github.com/spring-projects/spring-framework/pull/29924).
