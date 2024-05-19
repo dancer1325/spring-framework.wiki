@@ -58,6 +58,9 @@
 * A `-Dspring.context.exit=onRefresh` option is available with AppCDS training runs as the main use-case; see [31595](https://github.com/spring-projects/spring-framework/issues/31595).
 * Reachability metadata contribution improvements, preparing for upcoming GraalVM changes: missing reachability metadata will be soon reported as runtime exceptions for better developer experience. See [31213](https://github.com/spring-projects/spring-framework/issues/31213)
 * New `ModuleResource`: `Resource` implementation for `java.lang.Module` resolution, performing `getInputStream()` access via `Module.getResourceAsStream`.
+* Custom `@Component` stereotype annotations may now use `@AliasFor` to configure an annotation attribute override for the component's name. Consequently, the name of the annotation attribute that is used to specify the bean name is no longer required to be `value`, and custom stereotype annotations can now declare an attribute with a different name (such as `name`) and annotate that attribute with `@AliasFor(annotation = Component.class, attribute = "value")`.
+* Convention-based `@Component` stereotype names based on the `value` attribute are now deprecated in favor of explicit `@AliasFor` declarations. See previous bullet point.
+* Spring now finds all `@ComponentScan` and `@PropertySource` annotations; see [30941](https://github.com/spring-projects/spring-framework/issues/30941).
 * Async/reactive destroy methods (e.g. on R2DBC `ConnectionFactory`); see [26691](https://github.com/spring-projects/spring-framework/issues/26991).
 * Async/reactive cacheable methods, including corresponding support in the `Cache` interface and in `CaffeineCacheManager`; see [17559](https://github.com/spring-projects/spring-framework/issues/17559) and [17920](https://github.com/spring-projects/spring-framework/issues/17920).
 * Reactive `@Scheduled` methods (including Kotlin coroutines); see [22924](https://github.com/spring-projects/spring-framework/pull/29924).
@@ -73,7 +76,10 @@
 * Revised `Instant` and `Duration` parsing (aligned with Spring Boot); see [22013](https://github.com/spring-projects/spring-framework/issues/22013).
 * Support for letters other than A-Z in property/field/variable names in SpEL expressions; see [30580](https://github.com/spring-projects/spring-framework/issues/30580). 
 * Support for registering a `MethodHandle` as a SpEL function (see [related documentation](https://docs.spring.io/spring-framework/reference/6.1/core/expressions/language-ref/functions.html)).
-* Spring AOP now supports Coroutines; see [22462](https://github.com/spring-projects/spring-framework/issues/22462).
+* Spring AOP now supports Kotlin Coroutines; see [22462](https://github.com/spring-projects/spring-framework/issues/22462).
+* `ControlFlowPointcut` has been revised to make its internals more open to extension by subclasses.
+* `ControlFlowPointcut` now provides built-in pattern matching support for method names, analogous to the pattern matching support in `NameMatchMethodPointcut`. Users can provide one or more method name patterns when constructing a `ControlFlowPointcut`. Alternatively, subclasses can override one of the new protected `isMatch(...)` methods – for example, to support regular expressions instead of simple pattern matching.
+* New `getMergedRepeatableAnnotationAttributes()` method in `AnnotatedTypeMetadata` that provides dedicated support for finding merged repeatable annotation attributes with full `@AliasFor` semantics.
 
 ### Data Access and Transactions
 
@@ -84,6 +90,7 @@
 * `DataAccessUtils` provides various `optionalResult` methods with a `java.util.Optional` return type; see [27735](https://github.com/spring-projects/spring-framework/pull/27735).
 * The new `JdbcClient` provides a unified facade for query/update statements on top of `JdbcTemplate` and `NamedParameterJdbcTemplate`, with flexible parameter options as well as flexible result retrieval options; see [30931](https://github.com/spring-projects/spring-framework/issues/30931). 
 * `SimplePropertyRowMapper` and `SimplePropertySqlParameterSource` strategies for use with `JdbcTemplate`/`NamedParameterJdbcTemplate` as well as `JdbcClient`, providing flexible constructor/property/field mapping for result objects and named parameter holders; see [26594](https://github.com/spring-projects/spring-framework/issues/26594#issuecomment-1678725276).
+* `SimpleJdbcInsert` now provides support for _quoted identifiers_ which can be enabled via the new `usingQuotedIdentifiers()` builder method.
 * `SQLExceptionSubclassTranslator` can be configured with an overriding `customTranslator`; see [24634](https://github.com/spring-projects/spring-framework/issues/24634).
 * The R2DBC `DatabaseClient` provides `bindValues(Map)` for a pre-composed map of parameter values and `bindProperties(Object)` for parameter objects based on bean properties or record components, see [27282](https://github.com/spring-projects/spring-framework/issues/27282).
 * The R2DBC `DatabaseClient` provides `mapValue(Class)` for plain database column values and `mapProperties(Class)` for result objects based on bean properties or record components; see [26021](https://github.com/spring-projects/spring-framework/issues/26021).
@@ -101,6 +108,7 @@
 * Spring MVC resets the Servlet response buffer prior to handling error and rendering an error response. 
 * `DataBinder` now supports [constructor binding](https://docs.spring.io/spring-framework/reference/6.1-SNAPSHOT/core/validation/beans-beans.html#beans-constructor-binding) where argument values are looked up through a `NameResolver` (e.g. in the HTTP request parameters map), and those lookups can be customized through an `@BindParam` annotation. This also supports nested object structures through the invocation of constructors necessary to initialize constructor parameters. The feature is integrated in the data binding of Spring MVC and WebFlux and provides a safer option for data binding of expected parameters only, see [Model Design](https://docs.spring.io/spring-framework/reference/6.1-SNAPSHOT/web/webflux/controller/ann-initbinder.html) for more details.
 Spring MVC and WebFlux now support data binding via constructors, including nested objects constructors
+* `@ControllerAdvice` and `@RestControllerAdvice` can now specify custom component names via their new `name` attributes.
 * WebFlux provides option for blocking execution of controller methods with synchronous signature on a different `Executor` such as the `VirtualThreadTaskExecutor`, see [Blocking Execution](https://docs.spring.io/spring-framework/reference/6.1-SNAPSHOT/web/webflux/config.html#webflux-config-blocking-execution) in the reference documentation.
 * `SseEmitter` now formats data with newlines according to the SSE format.
 * New `RestClient`, a synchronous HTTP client that offers an API similar to `WebClient`, but sharing infrastructure with the `RestTemplate`. See [29552](https://github.com/spring-projects/spring-framework/issues/29552).
@@ -127,13 +135,24 @@ Spring MVC and WebFlux now support data binding via constructors, including nest
 ### Testing
 
 * `ApplicationContext` failure threshold support: avoids repeated attempts to load a failing `ApplicationContext` in the TestContext framework, based on a failure threshold which defaults to 1 but can be configured via a system property (see [related documentation](https://docs.spring.io/spring-framework/reference/6.1/testing/testcontext-framework/ctx-management/failure-threshold.html)).
+* `@⁠SpringJUnitConfig` and `@⁠SpringJUnitWebConfig` now declare `loader` attributes that support custom `ContextLoader` configuration.
+* A `ContextCustomizerFactory` can now be registered for a particular test class via the new `@ContextCustomizerFactories` annotation.
+* Numerous enhancments for `@TestPropertySource`:
+  * Support for resource patterns (i.e., wildcards) in `locations`.
+  * Multiple inlined properties can be supplied via a single text block.
+  * Property file encoding can be configured via the new `encoding` attribute.
+  * A custom `PropertySourceFactory` can be configured via the new `factory` attribute in order to support custom property file formats such as JSON, YAML, etc.
 * Support for recording asynchronous events with `@RecordApplicationEvents`. See [30020](https://github.com/spring-projects/spring-framework/pull/30020).
   * Record events from threads other than the main test thread.
   * Assert events from a separate thread – for example with Awaitility.
+* When used with JUnit Jupiter, `@​BeforeTransaction` and `@​AfterTransaction` methods can now make use of parameter injection to have Spring components (such as an `@Autowired DataSource`) injected directly into the method.
+* `JdbcTestUtils` has new overloaded methods that accept a `JdbcClient` instead of `JdbcOperations`.
 * MockMvc now supports initialization of filters with init parameters and mapping to specific dispatch types.
 * `MockMvcWebTestClient` now supports the `RequestPostProcessor` hook which can for example allow varying user identity across tests. See [31298](https://github.com/spring-projects/spring-framework/issues/31298).
 * `MockRestServiceServer` supports the new `RestClient` in addition to the `RestTemplate`.
 * Support for `null` in `MockHttpServletResponse.setCharacterEncoding()`. See [30341](https://github.com/spring-projects/spring-framework/issues/30341).
+* Errors encountered during build-time AOT processing now cause the build to fail immediately. This behavior can be disabled by setting the `spring.test.aot.processing.failOnError` property to `false`. See [Upgrading to 6.1](https://github.com/spring-projects/spring-framework/wiki/Upgrading-to-Spring-Framework-6.x#messaging-applications) for migration details.
+* New `@⁠DisabledInAotMode` annotation that can be used to disable AOT build-time processing of a test's `ApplicationContext` and to disable an entire test class or a single test method at run time when the test suite is run with AOT optimizations enabled.
 
 
 ## What's New in Version 6.0

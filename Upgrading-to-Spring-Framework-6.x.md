@@ -180,6 +180,10 @@ The [RSocket interface client](https://docs.spring.io/spring-framework/reference
 
 In an effort to reduce the potential for security vulnerabilities in the Spring Expression Language (SpEL) to adversely affect Spring applications, the team has decided to disable support for evaluating SpEL expressions from untrusted sources by default. Within the core Spring Framework, this applies to the SpEL-based `selector` header support in WebSocket messaging, specifically in the `DefaultSubscriptionRegistry`. The `selector` header support will remain in place but will have to be explicitly enabled beginning with Spring Framework 6.1 (see [30550](https://github.com/spring-projects/spring-framework/issues/30550)). For example, a custom implementation of `WebSocketMessageBrokerConfigurer` can override the `configureMessageBroker()` method and configure the selector header name as follows: `registry.enableSimpleBroker().setSelectorHeaderName("selector");`.
 
+### Testing
+
+By default, if an error is encountered during build-time AOT processing, an exception will be thrown, and the overall process will fail immediately. If you would prefer that build-time AOT processing continue after errors are encountered, you can disable the `failOnError` mode which results in errors being logged at `WARN` level or with greater detail at `DEBUG` level. The `failOnError` mode can be disabled from the command line or a build script by setting a JVM system property named `spring.test.aot.processing.failOnError` to `false`. As an alternative, you can set the same property via the `SpringProperties` mechanism.
+
 ## Upgrading to Version 6.0
 
 ### Core Container
