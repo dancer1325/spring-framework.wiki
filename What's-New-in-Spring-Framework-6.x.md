@@ -31,6 +31,7 @@
 * Efficient webjars version resolution via `webjars-locator-lite`; see [27619](https://github.com/spring-projects/spring-framework/issues/27619).
 * Optimized request predicate execution for router functions; see [32245](https://github.com/spring-projects/spring-framework/issues/32245).
 * New URL parser implementation for `UriComponentsBuilder` etc.; see [32513](https://github.com/spring-projects/spring-framework/issues/32513).
+* Support Content Negotiation and view rendering in `ResponseEntityExceptionHandler`; see [31936](https://github.com/spring-projects/spring-framework/issues/31936) and [reference documentation](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-exceptionhandler.html#mvc-ann-exceptionhandler-media).
 
 ### Messaging Applications
 
