@@ -75,12 +75,23 @@
 * Support for resource patterns in `@PropertySource`; see [21325](https://github.com/spring-projects/spring-framework/issues/21325).
 * Support for `Iterable` and `MultiValueMap` binding in `BeanWrapper` and `DirectFieldAccessor`; see [907](https://github.com/spring-projects/spring-framework/pull/907) and [26297](https://github.com/spring-projects/spring-framework/issues/26297).
 * Revised `Instant` and `Duration` parsing (aligned with Spring Boot); see [22013](https://github.com/spring-projects/spring-framework/issues/22013).
-* Support for letters other than A-Z in property/field/variable names in SpEL expressions; see [30580](https://github.com/spring-projects/spring-framework/issues/30580). 
-* Support for registering a `MethodHandle` as a SpEL function; see [related documentation](https://docs.spring.io/spring-framework/reference/6.1/core/expressions/language-ref/functions.html).
 * Spring AOP now supports Kotlin Coroutines; see [22462](https://github.com/spring-projects/spring-framework/issues/22462).
 * `ControlFlowPointcut` has been revised to make its internals more open to extension by subclasses.
 * `ControlFlowPointcut` now provides built-in pattern matching support for method names, analogous to the pattern matching support in `NameMatchMethodPointcut`. Users can provide one or more method name patterns when constructing a `ControlFlowPointcut`. Alternatively, subclasses can override one of the new protected `isMatch(...)` methods – for example, to support regular expressions instead of simple pattern matching.
 * New `getMergedRepeatableAnnotationAttributes()` method in `AnnotatedTypeMetadata` that provides dedicated support for finding merged repeatable annotation attributes with full `@AliasFor` semantics.
+
+### Spring Expression Language (SpEL)
+
+* Numerous improvements to the SpEL [Language Reference](https://docs.spring.io/spring-framework/reference/core/expressions/language-ref.html), including but not limited to:
+  * Supported letters in variable names
+  * Limitation regarding minimum values for numeric literals
+  * Safe navigation support for selection and projection
+  * Safe navigation semantics within compound expressions
+  * Official documentation of the power operator, custom overloading operators, `between` operator, increment and decrement operators, as well as the repeat and character subtraction operators for strings
+* Numerous bug fixes.
+* The maximum length of a SpEL expression used in an `ApplicationContext` is now configurable via the `spring.context.expression.maxLength` Spring property.
+* Support for letters other than A-Z in property/field/variable names in SpEL expressions; see [30580](https://github.com/spring-projects/spring-framework/issues/30580). 
+* Support for registering a `MethodHandle` as a SpEL function; see [related documentation](https://docs.spring.io/spring-framework/reference/6.1/core/expressions/language-ref/functions.html).
 
 ### Data Access and Transactions
 
@@ -154,6 +165,7 @@ Spring MVC and WebFlux now support data binding via constructors, including nest
 * Support for `null` in `MockHttpServletResponse.setCharacterEncoding()`; see [30341](https://github.com/spring-projects/spring-framework/issues/30341).
 * Errors encountered during build-time AOT processing now cause the build to fail immediately. This behavior can be disabled by setting the `spring.test.aot.processing.failOnError` property to `false`. See [Upgrading to 6.1](https://github.com/spring-projects/spring-framework/wiki/Upgrading-to-Spring-Framework-6.x#messaging-applications) for migration details.
 * New `@⁠DisabledInAotMode` annotation that can be used to disable AOT build-time processing of a test's `ApplicationContext` and to disable an entire test class or a single test method at run time when the test suite is run with AOT optimizations enabled.
+* `@Resource` may now be used for dependency injection in test classes when running in AOT mode.
 
 
 ## What's New in Version 6.0
