@@ -5,6 +5,7 @@
 * Revised lifecycle phases and default timeouts; see [32152](https://github.com/spring-projects/spring-framework/issues/32152).
 * Lenient locking in the core container; see [23501](https://github.com/spring-projects/spring-framework/issues/23501).
 * Callback for singleton availability; see [21362](https://github.com/spring-projects/spring-framework/issues/21362).
+* Callback for bean factory initialization before singleton pre-instantiation; see [32836](https://github.com/spring-projects/spring-framework/issues/32836).
 * Faster component scanning for multiple scan operations through local root directory and jar caching; see [21190](https://github.com/spring-projects/spring-framework/issues/21190).
 * Background initialization of specific beans via `@Bean(bootstrap=BACKGROUND)`; see [13410](https://github.com/spring-projects/spring-framework/issues/13410) and [19487](https://github.com/spring-projects/spring-framework/issues/19487).
 * Fast shortcut autowiring when parameter name (or `@Qualifier` value) matches bean name; see [28122](https://github.com/spring-projects/spring-framework/issues/28122) and [17677](https://github.com/spring-projects/spring-framework/issues/17677).
