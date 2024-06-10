@@ -6,7 +6,7 @@
 * Callback for singleton availability; see [21362](https://github.com/spring-projects/spring-framework/issues/21362).
 * Callback for bean factory initialization before singleton pre-instantiation; see [32836](https://github.com/spring-projects/spring-framework/issues/32836).
 * Revised lifecycle phases and default timeouts; see [32152](https://github.com/spring-projects/spring-framework/issues/32152).
-* Configurable timeouts for individual shutdown phases; see [32985](https://github.com/spring-projects/spring-framework/issues/32985).
+* Individual timeouts for specific shutdown phases; see [32985](https://github.com/spring-projects/spring-framework/issues/32985).
 * Faster component scanning for multiple scan operations through local root directory and jar caching; see [21190](https://github.com/spring-projects/spring-framework/issues/21190).
 * Background initialization of specific beans via `@Bean(bootstrap=BACKGROUND)`; see [13410](https://github.com/spring-projects/spring-framework/issues/13410) and [19487](https://github.com/spring-projects/spring-framework/issues/19487).
 * Fast shortcut autowiring when parameter name (or `@Qualifier` value) matches bean name; see [28122](https://github.com/spring-projects/spring-framework/issues/28122) and [17677](https://github.com/spring-projects/spring-framework/issues/17677).
@@ -45,6 +45,7 @@
 * New URL parser implementation for `UriComponentsBuilder` etc.; see [32513](https://github.com/spring-projects/spring-framework/issues/32513).
 * Support for content negotiation and view rendering in `ResponseEntityExceptionHandler`; see [31936](https://github.com/spring-projects/spring-framework/issues/31936) and [reference documentation](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-exceptionhandler.html#mvc-ann-exceptionhandler-media).
 * `FormHttpMessageConverter` now supports single-value maps; see [32826](https://github.com/spring-projects/spring-framework/issues/32826).
+
 ### Messaging Applications
 
 * First-class virtual thread support for JMS `DefaultMessageListenerContainer`; see [32252](https://github.com/spring-projects/spring-framework/issues/32252).
