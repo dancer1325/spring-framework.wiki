@@ -117,6 +117,12 @@ In Eclipse IDE, open `Preferences` and activate the following checkbox.
 
 - Java &rarr; Compiler &rarr; Store information about method parameters (usable via reflection)
 
+In VSCode, edit or add the `.settings/org.eclipse.jdt.core.prefs` file with the following content:
+
+```properties
+org.eclipse.jdt.core.compiler.codegen.methodParameters=generate
+```
+
 ### Core Container
 
 Aligned with the deprecation of `java.net.URL` constructors in JDK 20, `URL` resolution is now consistently performed via `URI`, including the handling of relative paths. This includes behavioral changes for uncommon cases such as when specifying a full URL as a relative path.
