@@ -16,6 +16,7 @@
 * Support for escaping prefix and separator in property placeholders; see [9628](https://github.com/spring-projects/spring-framework/issues/9628).
 * Consistent `TaskDecorator` support among `TaskScheduler` variants; see [23755](https://github.com/spring-projects/spring-framework/issues/23755).
 * Consistent `ErrorHandler` support among `TaskScheduler` variants; see [32460](https://github.com/spring-projects/spring-framework/issues/32460).
+* New execution metadata available for `Task` and `ScheduledTask`; see [24560](https://github.com/spring-projects/spring-framework/issues/24560).
 
 ### Spring Expression Language (SpEL)
 
@@ -45,6 +46,10 @@
 * New URL parser implementation for `UriComponentsBuilder` etc.; see [32513](https://github.com/spring-projects/spring-framework/issues/32513).
 * Support for content negotiation and view rendering in `ResponseEntityExceptionHandler`; see [31936](https://github.com/spring-projects/spring-framework/issues/31936) and [reference documentation](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-exceptionhandler.html#mvc-ann-exceptionhandler-media).
 * `FormHttpMessageConverter` now supports single-value maps; see [32826](https://github.com/spring-projects/spring-framework/issues/32826).
+* Request attributes support in `RestClient`; see [32027](https://github.com/spring-projects/spring-framework/issues/32027)
+* Protobuf 4.x support; see [33011](https://github.com/spring-projects/spring-framework/issues/33011)
+* Partitioned cookies support for Reactive servers; see [31454](https://github.com/spring-projects/spring-framework/issues/31454) and details on [CHIPS](https://developer.mozilla.org/en-US/docs/Web/Privacy/Privacy_sandbox/Partitioned_cookies)
+* Data binding support from HTTP request headers to `@ModelAttribute` controller method arguments; see [32676](https://github.com/spring-projects/spring-framework/issues/32676)
 
 ### Messaging Applications
 
