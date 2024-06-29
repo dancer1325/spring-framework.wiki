@@ -7,6 +7,8 @@ _This page provides guidance on upgrading to Spring Framework 6.x._
 Spring Framework 6.2 raises its minimum requirements with the following libraries:
 
 * For GraalVM native image support only, Hibernate 6.5+ is now required.
+* HtmlUnit 4.2.0 or higher
+* FreeMarker 2.3.26 or higher
 
 ### Removed APIs
 
