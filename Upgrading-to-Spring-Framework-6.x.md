@@ -12,7 +12,7 @@ Spring Framework 6.2 raises its minimum requirements with the following librarie
 
 ### Removed APIs
 
-Several deprecated classes, constructors, and methods have been removed across the code base. See [30608](https://github.com/spring-projects/spring-framework/issues/30608) and [31492](https://github.com/spring-projects/spring-framework/issues/31492).
+Several deprecated classes, constructors, and methods have been removed across the code base. See [30608](https://github.com/spring-projects/spring-framework/issues/30608), [31492](https://github.com/spring-projects/spring-framework/issues/31492), and [33123](https://github.com/spring-projects/spring-framework/issues/33123).
 
 ### Autowiring Algorithm
 
