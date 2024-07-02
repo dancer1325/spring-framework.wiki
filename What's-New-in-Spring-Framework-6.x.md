@@ -40,6 +40,7 @@
 ### Web Applications
 
 * Interception of RFC-7807 responses; see [31822](https://github.com/spring-projects/spring-framework/pull/31822).
+* New `SmartHttpMessageConverter` contract; see [33118](https://github.com/spring-projects/spring-framework/issues/33118).
 * Web support for YAML via Jackson; see [32345](https://github.com/spring-projects/spring-framework/pull/32345).
 * Efficient webjars version resolution via `webjars-locator-lite`; see [27619](https://github.com/spring-projects/spring-framework/issues/27619).
 * Optimized request predicate execution for router functions; see [32245](https://github.com/spring-projects/spring-framework/issues/32245).
