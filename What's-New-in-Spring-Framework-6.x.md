@@ -20,8 +20,8 @@
 
 ### Ahead of Time (AOT)
 
-* Reflection hints using `@Reflective` can be added to arbitrary types by using `@ReflectiveScan; see [33132](https://github.com/spring-projects/spring-framework/issues/33132)
-* Reflection hints can be provided decoratively using `@RegisterReflection; see [29194](https://github.com/spring-projects/spring-framework/issues/29194)
+* Reflection hints using `@Reflective` can be added to arbitrary types by using `@ReflectiveScan`; see [33132](https://github.com/spring-projects/spring-framework/issues/33132)
+* Reflection hints can be provided decoratively using `@RegisterReflection`; see [29194](https://github.com/spring-projects/spring-framework/issues/29194)
 * GeneratedFiles provides more control over file registration, in particular if the file already exists; see [31331](https://github.com/spring-projects/spring-framework/issues/31331)
 * Failures to process an application ahead-of-time provide more context; see [32777](https://github.com/spring-projects/spring-framework/issues/32777)
 
