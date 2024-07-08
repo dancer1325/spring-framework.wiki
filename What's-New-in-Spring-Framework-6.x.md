@@ -18,6 +18,13 @@
 * Consistent `ErrorHandler` support among `TaskScheduler` variants; see [32460](https://github.com/spring-projects/spring-framework/issues/32460).
 * New execution metadata available for `Task` and `ScheduledTask`; see [24560](https://github.com/spring-projects/spring-framework/issues/24560).
 
+### Ahead of Time (AOT)
+
+* Reflection hints using `@Reflective` can be added to arbitrary types by using `@ReflectiveScan; see [33132](https://github.com/spring-projects/spring-framework/issues/33132)
+* Reflection hints can be provided decoratively using `@RegisterReflection; see [29194](https://github.com/spring-projects/spring-framework/issues/29194)
+* GeneratedFiles provides more control over file registration, in particular if the file already exists; see [31331](https://github.com/spring-projects/spring-framework/issues/31331)
+* Failures to process an application ahead-of-time provide more context; see [32777](https://github.com/spring-projects/spring-framework/issues/32777)
+
 ### Spring Expression Language (SpEL)
 
 * Fully revised documentation for SpEL's property navigation and indexing support.
