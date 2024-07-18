@@ -58,6 +58,7 @@
 * Protobuf 4.x support; see [33011](https://github.com/spring-projects/spring-framework/issues/33011)
 * Partitioned cookies support for Reactive servers; see [31454](https://github.com/spring-projects/spring-framework/issues/31454) and details on [CHIPS](https://developer.mozilla.org/en-US/docs/Web/Privacy/Privacy_sandbox/Partitioned_cookies)
 * Data binding support from HTTP request headers to `@ModelAttribute` controller method arguments; see [32676](https://github.com/spring-projects/spring-framework/issues/32676)
+* Servlet support for Freemarker has been restored; see[30186](https://github.com/spring-projects/spring-framework/issues/30186)
 
 ### Messaging Applications
 
