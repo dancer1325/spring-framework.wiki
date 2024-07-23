@@ -17,6 +17,7 @@
 * Consistent `TaskDecorator` support among `TaskScheduler` variants; see [23755](https://github.com/spring-projects/spring-framework/issues/23755).
 * Consistent `ErrorHandler` support among `TaskScheduler` variants; see [32460](https://github.com/spring-projects/spring-framework/issues/32460).
 * New execution metadata available for `Task` and `ScheduledTask`; see [24560](https://github.com/spring-projects/spring-framework/issues/24560).
+* Support for multiple style of parsing/printing Durations with `@DurationFormat`, including the simple `"30s"` format; see [30396](https://github.com/spring-projects/spring-framework/pull/30396)
 
 ### Ahead of Time (AOT)
 
