@@ -238,6 +238,36 @@ Due to the Jakarta EE migration, make sure to upgrade to Tomcat 10, Jetty 11, or
 
 Several outdated Servlet-based integrations have been dropped: e.g. Apache Commons FileUpload (`org.springframework.web.multipart.commons.CommonsMultipartResolver`), and Apache Tiles as well as FreeMarker JSP support in the corresponding `org.springframework.web.servlet.view` subpackages. We recommend `org.springframework.web.multipart.support.StandardServletMultipartResolver` for multipart file uploads and regular FreeMarker template views if needed, and a general focus on REST-oriented web architectures.
 
+As of Spring Framework 6.0, the trailing slash matching configuration option has been deprecated and its default value set to `false`.
+This means that previously, the following controller would match both "GET /some/greeting" and "GET /some/greeting/":
+
+````java
+@RestController
+public class MyController {
+
+  @GetMapping("/some/greeting")
+  public String greeting() {
+    return "Hello";
+  } 
+
+}
+````
+
+As of [this Spring Framework change](https://github.com/spring-projects/spring-framework/issues/28552), "GET /some/greeting/" doesn't match anymore by default and will result in an HTTP 404 error. Developers should instead configure explicit redirects/rewrites through a proxy, a Servlet/web filter, or even declare the additional route explicitly on the controller handler (like `@GetMapping("/some/greeting", "/some/greeting/")` for more targeted cases. Until your application fully adapts to this change, you can change the default with the following global Spring MVC configuration:
+
+```java
+@Configuration
+public class WebConfiguration implements WebMvcConfigurer {
+
+    @Override
+    public void configurePathMatch(PathMatchConfigurer configurer) {
+      configurer.setUseTrailingSlashMatch(true);
+    }
+  
+}
+````
+
+
 Spring MVC and Spring WebFlux no longer detect controllers based solely on a type-level `@RequestMapping` annotation. That means interface-based AOP proxying for web controllers may no longer work. Please, enable class-based proxying for such controllers; otherwise the interface must also be annotated with `@Controller`. See [22154](https://github.com/spring-projects/spring-framework/issues/22154).
 
 `HttpMethod` is now a class and no longer an enum. Though the public API has been maintained, some  migration might be necessary (i.e. change from `EnumSet<HttpMethod>` to `Set<HttpMethod>`, use `if  else` instead of `switch`). For the rationale behind this decision, see [27697](https://github.com/spring-projects/spring-framework/issues/27697).
