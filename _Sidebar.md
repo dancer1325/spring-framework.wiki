@@ -4,6 +4,8 @@
 
 **[[Supported Versions|Spring-Framework-Versions]]**
 
+**[[Build Status|Build-Status]]**
+
 
 ## Current Generation (`6.x`)
 
