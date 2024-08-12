@@ -60,6 +60,7 @@
 * Partitioned cookies support for Reactive servers; see [31454](https://github.com/spring-projects/spring-framework/issues/31454) and details on [CHIPS](https://developer.mozilla.org/en-US/docs/Web/Privacy/Privacy_sandbox/Partitioned_cookies)
 * Data binding support from HTTP request headers to `@ModelAttribute` controller method arguments; see [32676](https://github.com/spring-projects/spring-framework/issues/32676)
 * Servlet support for Freemarker has been restored; see[30186](https://github.com/spring-projects/spring-framework/issues/30186)
+* `CacheControl` is now immutable; see [33366](https://github.com/spring-projects/spring-framework/pull/33366)
 
 ### Messaging Applications
 
