@@ -396,9 +396,9 @@ The Javadoc of a class has some extra rules that are illustrated by the sample b
 ```
 
 * Each class must have a `@since` tag with the version in which the class was introduced.
-* The order of tags for class-level Javadoc is: `@author`, `@since`, `@param`, `@see`, `@deprecated`.
-* The order of tags for method-level Javadoc is: `@param`, `@return`, `@throws`, `@since`, `@see`, `@deprecated`.
-* In contrast to method-level Javadoc, the paragraphs of a class description *are* separated by blank lines.
+* The order of tags for type-level Javadoc is: `@author`, `@since`, `@param`, `@see`, `@deprecated`.
+* The order of tags for constructor-level, method-level, and field-level Javadoc is: `@param`, `@return`, `@throws`, `@since`, `@see`, `@deprecated`.
+* In contrast to constructor-level, method-level, and field-level Javadoc, the paragraphs of a class description *are* separated by blank lines.
 
 The following are additional general rules to apply when writing Javadoc:
 
