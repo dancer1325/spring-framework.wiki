@@ -55,12 +55,12 @@
 * New URL parser implementation for `UriComponentsBuilder` etc.; see [32513](https://github.com/spring-projects/spring-framework/issues/32513).
 * Support for content negotiation and view rendering in `ResponseEntityExceptionHandler`; see [31936](https://github.com/spring-projects/spring-framework/issues/31936) and [reference documentation](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-exceptionhandler.html#mvc-ann-exceptionhandler-media).
 * `FormHttpMessageConverter` now supports single-value maps; see [32826](https://github.com/spring-projects/spring-framework/issues/32826).
-* Request attributes support in `RestClient`; see [32027](https://github.com/spring-projects/spring-framework/issues/32027)
-* Protobuf 4.x support; see [33011](https://github.com/spring-projects/spring-framework/issues/33011)
-* Partitioned cookies support for Reactive servers; see [31454](https://github.com/spring-projects/spring-framework/issues/31454) and details on [CHIPS](https://developer.mozilla.org/en-US/docs/Web/Privacy/Privacy_sandbox/Partitioned_cookies)
-* Data binding support from HTTP request headers to `@ModelAttribute` controller method arguments; see [32676](https://github.com/spring-projects/spring-framework/issues/32676)
-* Servlet support for Freemarker has been restored; see[30186](https://github.com/spring-projects/spring-framework/issues/30186)
-* `CacheControl` is now immutable; see [33366](https://github.com/spring-projects/spring-framework/pull/33366)
+* Request attributes support in `RestClient`; see [32027](https://github.com/spring-projects/spring-framework/issues/32027).
+* Protobuf 4.x support; see [33011](https://github.com/spring-projects/spring-framework/issues/33011).
+* Partitioned cookies support for reactive servers; see [31454](https://github.com/spring-projects/spring-framework/issues/31454) and details on [CHIPS](https://developer.mozilla.org/en-US/docs/Web/Privacy/Privacy_sandbox/Partitioned_cookies).
+* Data binding support from HTTP request headers to `@ModelAttribute` controller method arguments; see [32676](https://github.com/spring-projects/spring-framework/issues/32676).
+* Servlet support for Freemarker has been restored; see [30186](https://github.com/spring-projects/spring-framework/issues/30186).
+* `CacheControl` is now immutable; see [33366](https://github.com/spring-projects/spring-framework/pull/33366).
 
 ### Messaging Applications
 
