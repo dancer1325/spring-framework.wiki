@@ -61,6 +61,8 @@
 * Data binding support from HTTP request headers to `@ModelAttribute` controller method arguments; see [32676](https://github.com/spring-projects/spring-framework/issues/32676).
 * Servlet support for Freemarker has been restored; see [30186](https://github.com/spring-projects/spring-framework/issues/30186).
 * `CacheControl` is now immutable; see [33366](https://github.com/spring-projects/spring-framework/pull/33366).
+* ResponseBodyEmitter now allows the registration of multiple state listeners, which is useful if your application is maintaining an ad hoc "keep alive" mechanism for your streaming sessions; see [33356](https://github.com/spring-projects/spring-framework/issues/33356).
+* There are now more ways to send data streams through `ServerResponse` for WebMvc functional endpoints. Server Sent Events were supported already, this enables support for other streaming protocols; see [32710](https://github.com/spring-projects/spring-framework/issues/32710).
 
 ### Messaging Applications
 
