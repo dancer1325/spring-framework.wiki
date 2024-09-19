@@ -14,33 +14,27 @@ Spring Framework 6.2 raises its minimum requirements with the following librarie
 
 Several deprecated classes, constructors, and methods have been removed across the code base. See [30608](https://github.com/spring-projects/spring-framework/issues/30608), [31492](https://github.com/spring-projects/spring-framework/issues/31492), and [33123](https://github.com/spring-projects/spring-framework/issues/33123).
 
-### Autowiring Algorithm
+### Core Container
 
 6.2 comes with a slightly revised autowiring algorithm where among a set of candidate beans that match by type, parameter name matches and `@Qualifier("...")` matches (against the target bean name) overrule `@jakarta.annotation.Priority` ranking whereas they were previously checked the other way around. That said, since we do not recommend mixing and matching those qualification mechanisms and generally do not recommend `@Priority` for identifying single candidates (rather just for ranking multiple candidates in an injected collection), we do not expect common regressions here. Note that `@Primary` beans always come first (and as a side note, 6.2 introduces the notion of `@Fallback` beans as well).
 
 6.2 also comes with deeper generic type matching. If an injection point that previously matched does not match anymore, double-check your generic signatures at that injection point (e.g. your constructor argument) and for the bean type on the bean definition (e.g. the return type of your `@Bean` method). Spring is effectively less lenient in accepting fallback matches now, insisting on the resolvable part of the type signature to match even if the remaining part is leniently accepted with unresolvable type variables or wildcards.
 
-### Conditional @ComponentScan
-
 Component scanning happens early in the `BeanFactory` initialization and, as such, is not suitable to be guarded by a condition that is evaluated late. We now fail hard if you use `@ComponentScan` with a `REGISTER_BEAN` condition (such as Spring Boot's `@ConditionalOnBean`).
-
-### Bean Definition Overriding
 
 We've made it clearer that bean definition overriding is discouraged in production code, and the container now logs each override at `INFO` level. While not recommended, you can silence those logs by setting the `allowBeanDefinitionOverriding` flag to `true` on the bean factory or application context before it is refreshed.
 
-### JMS DefaultMessageListenerContainer
+### Web Applications
+
+`org.webjars:webjars-locator-core` support implemented in `WebJarsResourceResolver` is deprecated due to efficiency issues as of Spring Framework 6.2 and is superseded by `org.webjars:webjars-locator-lite` support implemented in `LiteWebJarsResourceResolver`.
+
+### Messaging Applications
 
 The JMS `DefaultMessageListenerContainer` comes with revised `idleReceivesPerTaskLimit` semantics when using its default executor: Core threads always stay alive now, with only surplus consumers (between `concurrentConsumers` and `maxConcurrentConsumers`) timing out after the specified number of idle receives. Only in combination with a `maxMessagesPerTask` does `idleReceivesPerTaskLimit` have an effect on core consumers as well, as inferred for an external thread pool for dynamic rescheduling of all consumer tasks.
 
-### HtmlUnit Support
+### Testing
 
-Support for HtmlUnit has moved to a new major release that requires some changes when upgrading, see [Migrating from HtmlUnit 2.x.x to HtmlUnit 3.x.x](https://htmlunit.sourceforge.io/migration.html) for additional details.
-
-If you are using HtmlUnit with Selenium, please note that the coordinates of the driver have changed, and the version now matches the Selenium version: `org.seleniumhq.selenium:htmlunit3-driver:X.Y.Z`, where `X.Y.Z` is your Selenium version.
-
-### WebJars Support
-
-`org.webjars:webjars-locator-core` support implemented in `WebJarsResourceResolver` is deprecated due to efficiency issues as of Spring Framework 6.2 and is superseded by `org.webjars:webjars-locator-lite` support implemented in `LiteWebJarsResourceResolver`.
+Support for HtmlUnit has moved to a new major release that requires some changes when upgrading, see [Migrating from HtmlUnit 2.x.x to HtmlUnit 3.x.x](https://htmlunit.sourceforge.io/migration.html) for additional details. If you are using HtmlUnit with Selenium, please note that the coordinates of the driver have changed, and the version now matches the Selenium version: `org.seleniumhq.selenium:htmlunit3-driver:X.Y.Z`, where `X.Y.Z` is your Selenium version.
 
 ## Upgrading to Version 6.1
 
@@ -134,11 +128,9 @@ Array-to-collection conversion prefers a `List` result rather than a `Set` for a
 
 Message resolution through the `ApplicationContext` (accessing its internal `MessageSource`) is only allowed while the context is still active. After context close, `getMessage` attempts will throw an `IllegalStateException` now.
 
-When building a native image, the verbose logging about pre-computed fields has been removed by default, and can be restored by passing `-Dspring.native.precompute.log=verbose` as a `native-image` compiler build argument to display related detailed logs.
-
-### Caching
-
 Spring's declarative caching infrastructure detects reactive method signatures, e.g. returning a Reactor `Mono` or `Flux`, and specifically processes such methods for asynchronous caching of their produced values rather than trying to cache the returned Reactive Streams `Publisher` instances themselves. This requires support in the target cache provider, e.g. with `CaffeineCacheManager` being set to `setAsyncCacheMode(true)`. For existing applications which rely on synchronous caching of custom `Mono.cache()`/`Flux.cache()` results, we recommend revising this towards 6.1-style caching of produced values; if such a revision is not immediately possible/desirable, you may set the system property "spring.cache.reactivestreams.ignore=true" (or put a similar entry into a `spring.properties` file on the classpath).
+
+When building a native image, the verbose logging about pre-computed fields has been removed by default, and can be restored by passing `-Dspring.native.precompute.log=verbose` as a `native-image` compiler build argument to display related detailed logs.
 
 ### Data Access and Transactions
 
@@ -202,6 +194,8 @@ RPC-style remoting that has been officially and/or effectively deprecated for se
 
 Dedicated EJB access has also been removed as part of this effort. If you need to lookup an EJB, use JNDI directly via `JndiObjectFactoryBean` or `<jee:jndi-lookup>`.
 
+The `org.springframework.cache.ehcache` package has been removed as it was providing support for Ehcache 2.x - with this version, `net.sf.ehcache` is using Java EE APIs and [is about to be End Of Life'd](https://github.com/ehcache/ehcache2). Ehcache 3 is the direct replacement. You should revisit your dependency management to use `org.ehcache:ehcache` (with the `jakarta` classifier) instead and look [into the official migration guide or reach out to the ehcache community for assistance](https://www.ehcache.org/documentation/3.10/migration-guide.html). We did not replace `org.springframework.cache.ehcache` with an updated version, as using Ehcache through the JCache API or its new native API is preferred.
+
 ### Core Container
 
 The JSR-330 based `@Inject` annotation is to be found in `jakarta.inject` now. The corresponding JSR-250 based annotations `@PostConstruct` and `@PreDestroy` are to be found in `jakarta.annotation`. For the time being, Spring keeps detecting their `javax` equivalents as well, covering common use in pre-compiled binaries.
@@ -219,10 +213,6 @@ When staying on 5.3.x for the time being, you may enforce forward compatibility 
 Methods annotated with `@Async` must return either `Future` or `void`. This has long been documented but is now also actively checked and enforced, with an exception thrown for any other return type. See [27734](https://github.com/spring-projects/spring-framework/issues/27734).
 
 `SimpleEvaluationContext` disables array allocations now, aligned with regular constructor resolution.
-
-### Caching
-
-The `org.springframework.cache.ehcache` package has been removed as it was providing support for ehcache 2.x - with this version, `net.sf.ehcache` is using JavaEE APIs and [is about to be End Of Life'd](https://github.com/ehcache/ehcache2). Ehcache3 is the direct replacement. You should revisit your dependency management to use `org.ehcache:ehcache` (with the `jakarta` classifier) instead and look [into the official migration guide or reach out to the ehcache community for assistance](https://www.ehcache.org/documentation/3.10/migration-guide.html). We did not replace `org.springframework.cache.ehcache` with an updated version, as using ehcache through the JCache API or its new native API is preferred.
 
 ### Data Access and Transactions
 
