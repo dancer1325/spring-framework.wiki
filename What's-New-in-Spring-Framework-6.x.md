@@ -5,8 +5,6 @@
 * Lenient locking in the core container; see [23501](https://github.com/spring-projects/spring-framework/issues/23501).
 * Callback for singleton availability; see [21362](https://github.com/spring-projects/spring-framework/issues/21362).
 * Callback for bean factory initialization before singleton pre-instantiation; see [32836](https://github.com/spring-projects/spring-framework/issues/32836).
-* Revised lifecycle phases and default timeouts; see [32152](https://github.com/spring-projects/spring-framework/issues/32152).
-* Individual timeouts for specific shutdown phases; see [32985](https://github.com/spring-projects/spring-framework/issues/32985).
 * Faster component scanning for multiple scan operations through local root directory and jar caching; see [21190](https://github.com/spring-projects/spring-framework/issues/21190).
 * Background initialization of specific beans via `@Bean(bootstrap=BACKGROUND)`; see [13410](https://github.com/spring-projects/spring-framework/issues/13410) and [19487](https://github.com/spring-projects/spring-framework/issues/19487).
 * Fast shortcut autowiring when parameter name (or `@Qualifier` value) matches bean name; see [28122](https://github.com/spring-projects/spring-framework/issues/28122) and [17677](https://github.com/spring-projects/spring-framework/issues/17677).
@@ -14,17 +12,21 @@
 * Fallback bean definitions, with `@Fallback` as companion of `@Primary`; see [26241](https://github.com/spring-projects/spring-framework/issues/26241).
 * Bean definitions with qualifier enforcement, based on `defaultCandidate=false` flag; see [26528](https://github.com/spring-projects/spring-framework/issues/26528).
 * Support for escaping prefix and separator in property placeholders; see [9628](https://github.com/spring-projects/spring-framework/issues/9628).
+* Support for multiple style of parsing/printing Durations with `@DurationFormat`, including the simple `"30s"` format; see [30396](https://github.com/spring-projects/spring-framework/pull/30396)
+* Revised lifecycle phases and default timeouts; see [32152](https://github.com/spring-projects/spring-framework/issues/32152).
+* Individual timeouts for specific shutdown phases; see [32985](https://github.com/spring-projects/spring-framework/issues/32985).
 * Consistent `TaskDecorator` support among `TaskScheduler` variants; see [23755](https://github.com/spring-projects/spring-framework/issues/23755).
 * Consistent `ErrorHandler` support among `TaskScheduler` variants; see [32460](https://github.com/spring-projects/spring-framework/issues/32460).
 * New execution metadata available for `Task` and `ScheduledTask`; see [24560](https://github.com/spring-projects/spring-framework/issues/24560).
-* Support for multiple style of parsing/printing Durations with `@DurationFormat`, including the simple `"30s"` format; see [30396](https://github.com/spring-projects/spring-framework/pull/30396)
+* `SimpleAsyncTaskScheduler` manages separate internal executors for hand-off triggers versus fixed-delay tasks; see [33408](https://github.com/spring-projects/spring-framework/issues/33408).
 
 ### Ahead of Time (AOT)
 
-* Reflection hints using `@Reflective` can be added to arbitrary types by using `@ReflectiveScan`; see [33132](https://github.com/spring-projects/spring-framework/issues/33132)
-* Reflection hints can be provided decoratively using `@RegisterReflection`; see [29194](https://github.com/spring-projects/spring-framework/issues/29194)
-* GeneratedFiles provides more control over file registration, in particular if the file already exists; see [31331](https://github.com/spring-projects/spring-framework/issues/31331)
-* Failures to process an application ahead-of-time provide more context; see [32777](https://github.com/spring-projects/spring-framework/issues/32777)
+* Reflection hints using `@Reflective` can be added to arbitrary types by using `@ReflectiveScan`; see [33132](https://github.com/spring-projects/spring-framework/issues/33132).
+* Reflection hints can be provided decoratively using `@RegisterReflection`; see [29194](https://github.com/spring-projects/spring-framework/issues/29194).
+* GeneratedFiles provides more control over file registration, in particular if the file already exists; see [31331](https://github.com/spring-projects/spring-framework/issues/31331).
+* `BeanInstanceSupplier` optimizations for factory method shortcut invocations; see [32834](https://github.com/spring-projects/spring-framework/issues/32834).
+* Failure to process an application ahead-of-time provides more context; see [32777](https://github.com/spring-projects/spring-framework/issues/32777).
 
 ### Spring Expression Language (SpEL)
 
@@ -44,6 +46,7 @@
 * Initial support for JPA 3.2; see [31157](https://github.com/spring-projects/spring-framework/issues/31157).
 * Support for backticks for quoted SQL identifiers; see [31944](https://github.com/spring-projects/spring-framework/issues/31944) and [32285](https://github.com/spring-projects/spring-framework/issues/32285).
 * Configuration of connection URL via `EmbeddedDatabaseBuilder`; see [21160](https://github.com/spring-projects/spring-framework/issues/21160).
+* `JdbcClient` provides `optionalValue()` method on `ResultQuerySpec`; see [33560](https://github.com/spring-projects/spring-framework/issues/33560).
 
 ### Web Applications
 
