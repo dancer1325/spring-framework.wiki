@@ -10,6 +10,8 @@ Spring Framework 6.2 raises its minimum requirements with the following librarie
 * FreeMarker 2.3.33
 * HtmlUnit 4.2
 
+We also recommend an upgrade to Jackson 2.18 while preserving runtime compatibility with Jackson 2.15+ for the time being.
+
 ### Removed APIs
 
 Several deprecated classes, constructors, and methods have been removed across the code base. See [30608](https://github.com/spring-projects/spring-framework/issues/30608), [31492](https://github.com/spring-projects/spring-framework/issues/31492), and [33123](https://github.com/spring-projects/spring-framework/issues/33123).
