@@ -2,6 +2,7 @@ _This document describes new features, noteworthy changes, and provides guidance
 
 # Supported Versions
 
+- 7.0.x will be the next major generation (November 2025).
 - 6.2.x is the upcoming feature branch (November 2024).
 - 6.1.x is the main production line as of November 2023.
 - 6.0.x was the start of a new framework generation in November 2022, with a JDK 17 and Jakarta EE 9 baseline. Open source support ended on August 31st, 2024; commercial support options remain available.
@@ -15,6 +16,7 @@ You'll find more [information on official support dates on spring.io](https://sp
 
 # JDK Version Range
 
+- Spring Framework 7.0.x: JDK 17-27 (expected)
 - Spring Framework 6.2.x: JDK 17-25 (expected)
 - Spring Framework 6.1.x: JDK 17-23
 - Spring Framework 6.0.x: JDK 17-21
@@ -24,7 +26,8 @@ We fully test and support Spring on Long-Term Support (LTS) releases of the JDK:
 
 # Java/Jakarta EE Versions
 
-- Spring Framework 6.2.x: Jakarta EE 9-11 (jakarta namespace)
+- Spring Framework 7.0.x: Jakarta EE 11 (jakarta namespace)
+- Spring Framework 6.2.x: Jakarta EE 9-10 (jakarta namespace)
 - Spring Framework 6.1.x: Jakarta EE 9-10 (jakarta namespace)
 - Spring Framework 6.0.x: Jakarta EE 9-10 (jakarta namespace)
 - Spring Framework 5.3.x: Java EE 7-8 (javax namespace)
