@@ -59,7 +59,6 @@ pubic static DateTimeFormatter createLenientDateTimeFormatter(
 ## Resources
 
 - https://openjdk.org/jeps/252
-- https://jdk.java.net/20/release-notes#JDK-8284840
 - https://cldr.unicode.org/downloads/cldr-42
 - https://unicode-org.atlassian.net/browse/CLDR-14032
 - https://bugs.openjdk.org/browse/JDK-8223587
