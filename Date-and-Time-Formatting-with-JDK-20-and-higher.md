@@ -30,7 +30,7 @@ Another option is to always use date/time formatting patterns that you control. 
 
 The Spring team also recommends the use of UTF encoding whenever possible – for example, `UTF-8`.
 
-## Lenient Parsing in Application Code and Tests
+## Options for Application Code and Tests
 
 Within application code or tests you may need to match against an input string to determine if the provided text adheres to the format you expect; however, the input string may contain a narrow non-breaking space where you have traditionally expected a standard space. To address use cases like that, you can use the `\p{Zs}` regular expression pattern to match against any Unicode space character. For example, `12:00\\p{Zs}PM` matches against `"12:00<SPACE>PM"` and `"12:00<NNBSP>PM"`, where `<SPACE>` is a standard space and `<NNBSP>` is a narrow non-breaking space (`"\u202F"`).
 
