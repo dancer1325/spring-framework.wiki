@@ -16,7 +16,7 @@ On JDK 20, 21, and 22, applications can use the `-Djava.locale.providers=COMPAT`
 
 Note, however, that the aforementioned `COMPAT` mode has been removed in JDK 23.
 
-It is also worth pointing out that string represenations of date/time formats can no longer be reliably encoded with ISO-8859-1 (latin-1) encoding. The reason is that characters such as a narrow non-breaking space (`"\u202F"`) can only be properly represented with UTF encoding.
+It is also worth pointing out that string represenations of date/time formats can no longer be reliably encoded with ISO-8859-1 (latin-1) encoding. The reason is that characters such as a narrow non-breaking space (`"\u202F"`) can only be properly represented with UTF encoding. For example, if you have a web application that generates HTML web pages using ISO-8859-1 encoding and containing time values formatted using the US English locale (for example, `3:30 PM`), the formatted times will contain a `?` instead of a narrow non-breaking space before AM or PM (such as `3:30?PM`).
 
 Consequently, developers and frameworks must find a way to either avoid or deal with locale-sensitive date/time formats provided by both current and future versions of the Unicode CLDR.
 
