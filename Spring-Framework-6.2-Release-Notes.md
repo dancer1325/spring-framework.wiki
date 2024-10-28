@@ -78,6 +78,7 @@ class MyConfiguration {
 If no other `MyService` bean is defined, `defaultMyService` is used.
 Otherwise, the container will pick transparently the one that’s been defined externally.
 
+[See the dedicated section in the reference documentation.](https://docs.spring.io/spring-framework/reference/6.2-SNAPSHOT/core/beans/annotation-config/autowired-qualifiers.html#page-title)
 
 ### Bean Background Initialization
 
