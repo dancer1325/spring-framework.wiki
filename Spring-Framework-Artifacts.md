@@ -1,4 +1,4 @@
-_This document describes how to access Spring Framework artifacts. For snippets of POM configuration go to Maven Central or Spring Repositories. For more in-depth information about Spring repositories see the [[Spring Artifactory]] page._
+_This document describes how to access Spring Framework artifacts. For snippets of POM configuration go to Maven Central or Spring Repositories._
 
 The Spring Framework is modular and publishes 20+ different jars:
 
