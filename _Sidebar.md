@@ -1,11 +1,14 @@
 # Pages
 
-[**Home**](https://github.com/spring-projects/spring-framework/wiki)
+**[Home](https://github.com/spring-projects/spring-framework/wiki)**
 
 **[[Supported Versions|Spring-Framework-Versions]]**
 
 **[[Build Status|Build-Status]]**
 
+## Release Notes
+
+**[[v6.2 (preview)|Spring-Framework-6.2-Release-Notes]]**
 
 ## Current Generation (`6.x`)
 
