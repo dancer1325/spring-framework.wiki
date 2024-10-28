@@ -17,13 +17,6 @@
 **[[Older versions|Spring-Framework-Older-Release-Notes]]**
 
 
-## Previous Generation (`5.x`)
-
-**[[What's New|What's-New-in-Spring-Framework-5.x]]**
-
-**[[Upgrading|Upgrading-to-Spring-Framework-5.x]]**
-
-
 ## Help
 
 **[[Artifacts|Spring Framework Artifacts]]**
