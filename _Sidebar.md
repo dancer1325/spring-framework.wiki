@@ -10,6 +10,8 @@
 
 **[[v6.2 (preview)|Spring-Framework-6.2-Release-Notes]]**
 
+**[[v6.1|Spring-Framework-6.1-Release-Notes]]**
+
 ## Current Generation (`6.x`)
 
 **[[What's New|What's-New-in-Spring-Framework-6.x]]**
