@@ -25,6 +25,10 @@ Component scanning happens early in the `BeanFactory` initialization and, as suc
 
 We've made it clearer that bean definition overriding is discouraged in production code, and the container now logs each override at `INFO` level. While not recommended, you can silence those logs by setting the `allowBeanDefinitionOverriding` flag to `true` on the bean factory or application context before it is refreshed.
 
+### Spring Expression Language (SpEL)
+
+`PropertyAccessor` implementations that specify target types for which they should apply now properly take precedence over generic, fallback property accessors such as the `ReflectivePropertyAccessor`. Consequently, the order in which accessors are evaluated may change when upgrading to Spring Framework 6.2. If you notice unexpected behavior for property access in SpEL expressions, you may need to revise the `canRead()` and `canWrite()` implementations of the property accessors used in your application or register accessors in a different order.
+
 ### Web Applications
 
 `org.webjars:webjars-locator-core` support implemented in `WebJarsResourceResolver` is deprecated due to efficiency issues as of Spring Framework 6.2 and is superseded by `org.webjars:webjars-locator-lite` support implemented in `LiteWebJarsResourceResolver`.
