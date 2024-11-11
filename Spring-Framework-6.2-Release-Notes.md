@@ -139,8 +139,7 @@ assertThat(mvc.perform(get("/message")))
 
 ### Dynamic properties can now be registered from within a test's ApplicationContext
 
-You can now register dynamic properties in tests through `@DynamicPropertySource` annotated methods,
-or by contributing `DynamicPropertyRegistrar` beans to the context.
+You can now register dynamic properties in tests by contributing `DynamicPropertyRegistrar` beans to the context.
 
 [See related documentation](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/ctx-management/dynamic-property-sources.html).
 
