@@ -102,6 +102,10 @@ class MyConfiguration {
 
 [Check the reference guide for more details about this new feature](https://docs.spring.io/spring-framework/reference/6.2/core/beans/java/composing-configuration-classes.html#beans-java-startup-background).
 
+### Enhanced indexing support in SpEL
+
+The Spring Expression Language (SpEL) now offers first-class support for indexing into custom structures via new `IndexAccessor` and `CompilableIndexAccessor` SPIs plus a built-in `ReflectiveIndexAccessor` implementation of those SPIs (see [reference documentation](https://docs.spring.io/spring-framework/reference/6.2/core/expressions/language-ref/properties-arrays.html#expressions-indexing-custom)), and SpEL now provides safe navigation support for indexing into arrays, collections, strings, maps, objects, and custom structures (see [reference documentation](https://docs.spring.io/spring-framework/reference/6.2/core/expressions/language-ref/operator-safe-navigation.html#expressions-operator-safe-navigation-indexing)). Furthermore, the documentation for SpEL's property navigation and indexing support has been fully revised along with official documentation for indexing into strings and objects in SpEL expressions.
+
 ### Bean overriding in tests, `@TestBean`, `@MockitoBean`, and `@MockitoSpyBean`
 
 [See our new reference documentation section on these features](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/bean-overriding.html)
