@@ -37,6 +37,9 @@ We've made it clearer that bean definition overriding is discouraged in producti
 
 The JMS `DefaultMessageListenerContainer` comes with revised `idleReceivesPerTaskLimit` semantics when using its default executor: Core threads always stay alive now, with only surplus consumers (between `concurrentConsumers` and `maxConcurrentConsumers`) timing out after the specified number of idle receives. Only in combination with a `maxMessagesPerTask` does `idleReceivesPerTaskLimit` have an effect on core consumers as well, as inferred for an external thread pool for dynamic rescheduling of all consumer tasks.
 
+STOMP over WebSocket configuration now orders components it declares at 0 in order to be ahead of Boot's WebServerStartStopLifecycle default phase. See [#27519](https://github.com/spring-projects/spring-framework/issues/27519)
+
+
 ### Testing
 
 Support for HtmlUnit has moved to a new major release that requires some changes when upgrading, see [Migrating from HtmlUnit 2.x.x to HtmlUnit 3.x.x](https://htmlunit.sourceforge.io/migration.html) for additional details. If you are using HtmlUnit with Selenium, please note that the coordinates of the driver have changed, and the version now matches the Selenium version: `org.seleniumhq.selenium:htmlunit3-driver:X.Y.Z`, where `X.Y.Z` is your Selenium version.
