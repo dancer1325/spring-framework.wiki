@@ -150,31 +150,6 @@ You can now register dynamic properties in tests by contributing `DynamicPropert
 
 [See related documentation](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/ctx-management/dynamic-property-sources.html).
 
-### Fragment Rendering
-
-Spring MVC and WebFlux support rendering multiple views in one request, or to create a stream of rendered views. This helps to support HTML-over-the-wire libraries such as htmx.org and @hotwired/turbo. 
-
-See [HTML Fragments](https://docs.spring.io/spring-framework/reference/6.2-SNAPSHOT/web/webmvc-view/mvc-fragments.html) in the reference documentation.
-
-
-### `UrlHandlerFilter` for trailing slash match
-
-Spring Framework recently deprecated the trailing slash match option in `PathMatchConfigurer`, the Spring community requested a way to gracefully handle this transition period in large applications.
-The new `UrlHandlerFilter` Servlet and reactive filters will help redirecting or rewriting incoming URLs with a trailing slash `"/blog/blog-title/"` to `"/blog/blog-title"`.
-
-[Check out the reference documentation for this](https://docs.spring.io/spring-framework/reference/6.2-SNAPSHOT/web/webmvc/filters.html#filters.url-handler).
-
-### URL Parsing
-
-Two new URL parser implementations replace the regular expression based parsing that led to vulnerability reports such as [CVE-2024-22262](https://spring.io/security/cve-2024-22262) and others after it. The parser implementation used by default follows closely RFC 3986 syntax, in effect expecting URL's to be well formed. The other parser follows the [URL Living URL standard](https://url.spec.whatwg.org), and provides lenient handling of a wide range of user typed URL's, which allows parsing URL's in the same way that browsers do, and is important in scenarios where a server application parses a user provided URL that is then returned to and may be used by a browser (e.g. redirect or as a link in HTML). See [URI Parsing](https://docs.spring.io/spring-framework/reference/6.2-SNAPSHOT/web/webmvc/mvc-uri-building.html#uri-parsing) in the reference documentation.
-
-
-```java
-// This is using the "strict" RFC parser
-UriComponents uriComponents = UriComponentsBuilder.fromUriString(uri, ParserType.RFC).build();
-// Using the "living URL" standard is more flexible and behaves similarly to browsers
-UriComponents uriComponents = UriComponentsBuilder.fromUriString(uri, ParserType.WHAT_WG).build();
-```
 
 ### Content negotiation support for `@ExceptionHandler` methods
 
@@ -197,6 +172,34 @@ public String handle(IllegalArgumentException exc, Model model) {
 ```
 
 Here, automated clients will get a JSON response, while browsers will display an HTML error page with custom messages.
+
+
+### Fragment Rendering
+
+Spring MVC and WebFlux support rendering multiple views in one request, or to create a stream of rendered views. This helps to support HTML-over-the-wire libraries such as htmx.org and @hotwired/turbo. 
+
+See [HTML Fragments](https://docs.spring.io/spring-framework/reference/6.2-SNAPSHOT/web/webmvc-view/mvc-fragments.html) in the reference documentation.
+
+
+### URL Parsing
+
+Two new URL parser implementations replace the regular expression based parsing that led to vulnerability reports such as [CVE-2024-22262](https://spring.io/security/cve-2024-22262) and others after it. The parser implementation used by default follows closely RFC 3986 syntax, in effect expecting URL's to be well formed. The other parser follows the [URL Living URL standard](https://url.spec.whatwg.org), and provides lenient handling of a wide range of user typed URL's, which allows parsing URL's in the same way that browsers do, and is important in scenarios where a server application parses a user provided URL that is then returned to and may be used by a browser (e.g. redirect or as a link in HTML). See [URI Parsing](https://docs.spring.io/spring-framework/reference/6.2-SNAPSHOT/web/webmvc/mvc-uri-building.html#uri-parsing) in the reference documentation.
+
+
+```java
+// This is using the "strict" RFC parser
+UriComponents uriComponents = UriComponentsBuilder.fromUriString(uri, ParserType.RFC).build();
+// Using the "living URL" standard is more flexible and behaves similarly to browsers
+UriComponents uriComponents = UriComponentsBuilder.fromUriString(uri, ParserType.WHAT_WG).build();
+```
+
+### `UrlHandlerFilter` for trailing slash match
+
+Spring Framework recently deprecated the trailing slash match option in `PathMatchConfigurer`, the Spring community requested a way to gracefully handle this transition period in large applications.
+The new `UrlHandlerFilter` Servlet and reactive filters will help redirecting or rewriting incoming URLs with a trailing slash `"/blog/blog-title/"` to `"/blog/blog-title"`.
+
+[Check out the reference documentation for this](https://docs.spring.io/spring-framework/reference/6.2-SNAPSHOT/web/webmvc/filters.html#filters.url-handler).
+
 
 ### Easier reflection hint registration for Native apps
 
