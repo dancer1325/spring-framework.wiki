@@ -158,11 +158,10 @@ The new `UrlHandlerFilter` Servlet and reactive filters will help redirecting or
 
 [Check out the reference documentation for this](https://docs.spring.io/spring-framework/reference/6.2-SNAPSHOT/web/webmvc/filters.html#filters.url-handler).
 
-### New URL parser implementations
+### URL Parsing
 
-Spring Framework 6.2 introduces new URL parser implementations.
-One is based on an algorithm provided in the [Living URL standard](https://url.spec.whatwg.org), the other strictly conforms to RFC 3986 syntax.
-They can both be used in `UriComponentsBuilder` for parsing URLs and this allows applications to significantly hardens the URL parsing infrastructure, in response of [recent security reports](https://spring.io/security/cve-2024-22262).
+Two new URL parser implementations replace the regular expression based parsing that led to vulnerability reports such as [CVE-2024-22262](https://spring.io/security/cve-2024-22262) and others after it. The parser implementation used by default follows closely RFC 3986 syntax, in effect expecting URL's to be well formed. The other parser follows the [URL Living URL standard](https://url.spec.whatwg.org), and provides lenient handling of a wide range of user typed URL's, which allows parsing URL's in the same way that browsers do, and is important in scenarios where a server application parses a user provided URL that is then returned to and may be used by a browser (e.g. redirect or as a link in HTML). See [URI Parsing](https://docs.spring.io/spring-framework/reference/6.2-SNAPSHOT/web/webmvc/mvc-uri-building.html#uri-parsing) in the reference documentation.
+
 
 ```java
 // This is using the "strict" RFC parser
