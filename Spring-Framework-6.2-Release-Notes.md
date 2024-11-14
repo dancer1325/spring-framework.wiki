@@ -158,6 +158,13 @@ In addition to Servlet request parameters, multiparts, and path variables, data 
 See [Data binding support from HTTP request headers](https://github.com/spring-projects/spring-framework/issues/32676).
 
 
+### Fragment Rendering
+
+Spring MVC and WebFlux support rendering multiple views in one request, or to create a stream of rendered views. This helps to support HTML-over-the-wire libraries such as htmx.org and @hotwired/turbo. 
+
+See [HTML Fragments](https://docs.spring.io/spring-framework/reference/6.2-SNAPSHOT/web/webmvc-view/mvc-fragments.html) in the reference documentation.
+
+
 ### Content negotiation for `@ExceptionHandler` methods
 
 `@ExceptionHandler` methods now [support content negotiation during error handling](https://github.com/spring-projects/spring-framework/issues/31936). It allows selecting a content type for error responses depending on what the client requested.
@@ -178,13 +185,6 @@ public String handle(IllegalArgumentException exc, Model model) {
 ```
 
 Here, automated clients will get a JSON response, while browsers will display an HTML error page with custom messages.
-
-
-### Fragment Rendering
-
-Spring MVC and WebFlux support rendering multiple views in one request, or to create a stream of rendered views. This helps to support HTML-over-the-wire libraries such as htmx.org and @hotwired/turbo. 
-
-See [HTML Fragments](https://docs.spring.io/spring-framework/reference/6.2-SNAPSHOT/web/webmvc-view/mvc-fragments.html) in the reference documentation.
 
 
 ### URL Parsing
@@ -214,7 +214,7 @@ We have significantly improved the developer experience of registering reflectio
 and `@ReflectionScan` lets you opt-in for scanning of any reflection hints on arbitrary classes, not only Spring beans.
 See [the reference documentation section for this](https://docs.spring.io/spring-framework/reference/6.2/core/aot.html#aot.hints.reflective).
 
-### Miscellaneous
+### Other
 
 Apart from the changes listed above, there have also been a lot of minor tweaks, improvements, and bug fixes including:
 
