@@ -151,6 +151,13 @@ You can now register dynamic properties in tests by contributing `DynamicPropert
 [See related documentation](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/ctx-management/dynamic-property-sources.html).
 
 
+### Data Binding from Headers
+
+In addition to Servlet request parameters, multiparts, and path variables, data binding now also supports binding request header values to `@ModelAttribute` controller method parameters.
+
+See [Data binding support from HTTP request headers](https://github.com/spring-projects/spring-framework/issues/32676).
+
+
 ### Content negotiation for `@ExceptionHandler` methods
 
 `@ExceptionHandler` methods now [support content negotiation during error handling](https://github.com/spring-projects/spring-framework/issues/31936). It allows selecting a content type for error responses depending on what the client requested.
@@ -219,5 +226,4 @@ Apart from the changes listed above, there have also been a lot of minor tweaks,
 * `ResponseBodyEmitter` now [allows the registration of multiple state listeners](https://github.com/spring-projects/spring-framework/issues/33356), which is useful if your application maintains an ad hoc "keep alive" mechanism for your streaming sessions.
 * `ServerResponse` now provides [more ways to send data streams for WebMvc functional endpoints](https://github.com/spring-projects/spring-framework/issues/32710). Although Server Sent Events were already supported, this enables support for other streaming protocols.
 * The [new CHIPS feature deployed by browser vendors](https://developer.mozilla.org/en-US/docs/Web/Privacy/Privacy_sandbox/Partitioned_cookies) requires changes in applications using third-party cookies. Reactive web servers (except Undertow) now [support Partitioned cookies](https://github.com/spring-projects/spring-framework/issues/31454).
-* We have introduced [data binding support from HTTP request headers](https://github.com/spring-projects/spring-framework/issues/32676), to `@ModelAttribute` controller method arguments.
 * You can now test WebMvc.fn endpoints with `MockMvcWebTestClient`, just as you could already for your annotated controllers. See [#30477](https://github.com/spring-projects/spring-framework/issues/30477).
