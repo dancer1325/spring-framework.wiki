@@ -1,6 +1,6 @@
 ## Overview
 
-This Wiki page discusses date/time formatting and parsing issues that developers may encounter when running their applications on JDK 20+.
+This Wiki page discusses locale-sensitive formatting and parsing issues that developers may encounter when running their applications on JDK 20+.
 
 Specifically, this document provides background information on changes in the JDK as well as guidance on how to address formatting and parsing issues encountered in Spring applications.
 
@@ -18,15 +18,15 @@ On JDK 20, 21, and 22, applications can use the `-Djava.locale.providers=COMPAT`
 
 Note, however, that the aforementioned `COMPAT` mode has been removed in JDK 23.
 
-**It is also worth pointing out that string represenations of date/time formats can no longer be reliably encoded with ISO-8859-1 (latin-1) encoding.** The reason is that characters such as a narrow non-breaking space (`"\u202F"`) can only be properly represented with UTF encoding. For example, if you have a web application that generates HTML web pages using ISO-8859-1 encoding and containing time values formatted using the US English locale (for example, `3:30 PM`), the formatted times will contain a `?` instead of a narrow non-breaking space before AM or PM (such as `3:30?PM`) beginning with JDK 20.
+**It is also worth pointing out that string representations of date/time formats can no longer be reliably encoded with ISO-8859-1 (latin-1) encoding.** The reason is that characters such as a narrow non-breaking space (`"\u202F"`) can only be properly represented with UTF encoding. For example, if you have a web application that generates HTML web pages using ISO-8859-1 encoding and containing time values formatted using the US English locale (for example, `3:30 PM`), beginning with JDK 20 the formatted times will contain a `?` instead of a narrow non-breaking space before AM or PM (such as `3:30?PM`).
 
-**In summary, developers and frameworks must find a way to either avoid or deal with locale-sensitive date/time formats provided by both current and future versions of the Unicode CLDR.**
+**In summary, developers and frameworks must find a way to either avoid or deal with locale-sensitive formats provided by both current and future versions of the Unicode CLDR.**
 
 ## Recommendations
 
 The Spring team recommends the use of ISO standardized formats for both parsing and formatting of date/time values whenever possible. For example, consider using a predefined `iso` pattern in Spring's `@DateTimeFormat` annotation (for example, `@DateTimeFormat(iso = ISO.DATE_TIME)`) or one of the `ISO_*` constants defined in `java.time.format.DateTimeFormatter` (such as `ISO_DATE_TIME`) for programmatic handling of JSR-310 `java.time` value types.
 
-Another option is to always use date/time formatting patterns that you control. In other words, instead of relying on predefined locale-sensitive patterns such as `@DateTimeFormat(style = "-M")`  or `java.time.format.FormatStyle.MEDIUM` to parse or format a time, define your own date/time pattern that parses and formats times the way you expect – for example, `"HH:mm a"` to handle US English times such as `3:30 PM`, with a standard space before the `AM` and `PM`.
+Another option is to always use date/time formatting patterns that you control. In other words, instead of relying on predefined locale-sensitive patterns such as `@DateTimeFormat(style = "-M")` or `java.time.format.FormatStyle.MEDIUM` to parse or format a time, define your own date/time pattern that parses and formats times the way you expect – for example, `"HH:mm a"` to handle US English times such as `3:30 PM`, with a standard space before the `AM` or `PM`.
 
 **Using an ISO standardized format or a concrete pattern that you control allows for reliable system-independent and locale-independent parsing and formatting of date/time values.** However, if that is not an option for your use case, consider one of the _lenient_ approaches outlined below.
 
@@ -36,7 +36,7 @@ Another option is to always use date/time formatting patterns that you control. 
 
 Within application code or tests you may need to match against an input string to determine if the provided text adheres to the format you expect; however, beginning with JDK 20 the input string may contain a narrow non-breaking space where you have traditionally expected a standard space. To address use cases like that, you can use the `\p{Zs}` regular expression pattern to match against any Unicode space character. For example, `12:00\\p{Zs}PM` matches against `"12:00<SPACE>PM"` and `"12:00<NNBSP>PM"`, where `<SPACE>` is a standard space and `<NNBSP>` is a narrow non-breaking space (`"\u202F"`).
 
-If you are using JUnit Jupiter as your testing framework and wish to run certain tests on JDK versions before or after the CLDR changes in the JDK, you can annotate a test class or test method as follows.
+If you are using [JUnit Jupiter](https://junit.org/junit5/docs/current/user-guide/#writing-tests-conditional-execution-jre) as your testing framework and wish to run certain tests on JDK versions before or after the CLDR changes in the JDK, you can annotate a test class or test method as follows.
 
 - `@EnabledForJreRange(max = JAVA_19)`: enabled on all JDKs before JDK 20.
 - `@EnabledForJreRange(min = JAVA_20)`: enabled on all JDKs after and including JDK 20.
@@ -67,7 +67,7 @@ If you wish to use a US English locale based time format – with a standard spa
 @DateTimeFormat(pattern = "HH:mm:ss a", fallbackPatterns = "HH:mm:ss\u202Fa")
 ```
 
-Although not generally recommended, if you need to print times using the locale-sensitive pattern in the current version of the CLDR (which may vary depending on the Java runtime environemnt) but allow for lenient parsing of user input for alternative time formats, you could configure something similar to the following.
+Although not generally recommended, if you need to print times using the locale-sensitive pattern in the current version of the CLDR (which may vary depending on the Java runtime environment) but allow for lenient parsing of input for alternative time formats, you could configure something similar to the following.
 
 ```java
 @DateTimeFormat(style = "-M", fallbackPatterns = {"HH:mm:ss a", "HH:mm:ss\u202Fa"})
