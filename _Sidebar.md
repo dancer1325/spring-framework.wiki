@@ -10,7 +10,7 @@
 
 **[[v7.0 (preview)|Spring-Framework-7.0-Release-Notes]]**
 
-**[[v6.2 (preview)|Spring-Framework-6.2-Release-Notes]]**
+**[[v6.2|Spring-Framework-6.2-Release-Notes]]**
 
 **[[v6.1|Spring-Framework-6.1-Release-Notes]]**
 
