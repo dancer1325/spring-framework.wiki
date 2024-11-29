@@ -29,6 +29,21 @@ We've made it clearer that bean definition overriding is discouraged in producti
 
 `PropertyAccessor` implementations that specify target types for which they should apply now properly take precedence over generic, fallback property accessors such as the `ReflectivePropertyAccessor`. Consequently, the order in which accessors are evaluated may change when upgrading to Spring Framework 6.2. If you notice unexpected behavior for property access in SpEL expressions, you may need to revise the `canRead()` and `canWrite()` implementations of the property accessors used in your application or register accessors in a different order.
 
+### HTTP clients
+
+The behavior of the  `RestClient` API has been changed to better align with other clients and to fix observability issues.
+Previously, writing the following would "fire and forget" an HTTP request and would leave observation scopes hanging:
+
+```java
+ResponseSpec spec = restClient.get()/uri("/spring").retrieve();
+```
+
+As of 6.2, this is now a no-op and applications must invoke a terminal operation on the `ResponseSpec` to have any side effect. For the previous case, developers will need to update their code to:
+
+```java
+ResponseEntity<Void> response = restClient.get()/uri("/spring").retrieve().toBodilessEntity();
+```
+
 ### Web Applications
 
 Static resource locations now have a  trailing slash appended if not present. This is necessary because otherwise the path segment after the last slash is dropped when appending the request path with `Resource#createRelative`. For functional endpoints where locations are configured as a `Resource`, there is now an assert there is a trailing slash.
