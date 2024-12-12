@@ -14,6 +14,10 @@ This new generation raises its minimum requirements with the following libraries
 
 ### Removed APIs
 
+#### Spring JCL has been retired
+
+The `spring-jcl` module has been removed in favor of [Apache Commons Logging](https://github.com/apache/commons-logging) 1.3.0. This change should be transparent for most applications, as `spring-jcl` was a transitive dependency and the logging API calls should not change. See [#32459](https://github.com/spring-projects/spring-framework/issues/32459) for more details.
+
 
 ### GraalVM Native applications
 
