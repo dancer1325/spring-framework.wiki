@@ -27,6 +27,13 @@ This includes:
 * `favorPathExtension`/`ignoreUnknownPathExtensions` and underlying `PathExtensionContentNegotiationStrategy` and `ServletPathExtensionContentNegotiationStrategy` for content negotiation, configurable through `ContentNegotiationManagerFactoryBean` and in the MVC Java config
 * `matchOptionalTrailingSeparator` in `PathPatternParser`
 
+#### Other removals
+
+Many other APIs and features were removed as part of [#33809](https://github.com/spring-projects/spring-framework/issues/33809), including:
+* `ListenableFuture` in favor of `CompletableFuture`
+* OkHttp3 support
+* WebJars support with `org.webjars:webjars-locator-core` in favor of `org.webjars:webjars-locator-lite`
+
 
 ### Deprecations
 
