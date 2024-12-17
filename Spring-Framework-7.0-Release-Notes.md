@@ -19,6 +19,15 @@ This new generation raises its minimum requirements with the following libraries
 The `spring-jcl` module has been removed in favor of [Apache Commons Logging](https://github.com/apache/commons-logging) 1.3.0. This change should be transparent for most applications, as `spring-jcl` was a transitive dependency and the logging API calls should not change. See [#32459](https://github.com/spring-projects/spring-framework/issues/32459) for more details.
 
 
+### Null Safety
+
+The Spring Framework codebase has been updated to use [JSpecify annotations](https://jspecify.dev/docs/user-guide/) instead of Spring null-safety annotations with JSR 305 semantics.
+
+JSpecify provides signficant enhancements such as properly defined specifications, a canonical dependency with no split-package issue, better tooling and Kotlin integration and the capability to specify generic type, array and varargs element null-safety.
+
+A key difference is that Spring null-safety annotations, following JSR 305 semantics, apply to fields, parameters and return values, while JSpecify annotations apply to the use of types. For more on this, [check out the revisited "Null Safety" section of our reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/null-safety.html).
+
+
 ### GraalVM Native applications
 
 Spring Framework 7.0 switches to the unified reachability metadata format, being adopted by the GraalVM community.
