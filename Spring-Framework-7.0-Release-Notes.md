@@ -18,6 +18,15 @@ This new generation raises its minimum requirements with the following libraries
 
 The `spring-jcl` module has been removed in favor of [Apache Commons Logging](https://github.com/apache/commons-logging) 1.3.0. This change should be transparent for most applications, as `spring-jcl` was a transitive dependency and the logging API calls should not change. See [#32459](https://github.com/spring-projects/spring-framework/issues/32459) for more details.
 
+#### Path mapping options
+
+Several path mapping options have been marked for removal since 6.0. They are now removed completely.
+This includes:
+* `suffixPatternMatch`/`registeredSuffixPatternMatch` for annotated controller methods
+* `trailingSlashMatch` for extensions of `AbstractHandlerMapping`
+* `favorPathExtension`/`ignoreUnknownPathExtensions` and underlying `PathExtensionContentNegotiationStrategy` and `ServletPathExtensionContentNegotiationStrategy` for content negotiation, configurable through `ContentNegotiationManagerFactoryBean` and in the MVC Java config
+* `matchOptionalTrailingSeparator` in `PathPatternParser`
+
 
 ### Deprecations
 
