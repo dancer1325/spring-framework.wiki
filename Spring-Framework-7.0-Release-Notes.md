@@ -19,6 +19,11 @@ This new generation raises its minimum requirements with the following libraries
 The `spring-jcl` module has been removed in favor of [Apache Commons Logging](https://github.com/apache/commons-logging) 1.3.0. This change should be transparent for most applications, as `spring-jcl` was a transitive dependency and the logging API calls should not change. See [#32459](https://github.com/spring-projects/spring-framework/issues/32459) for more details.
 
 
+### Deprecations
+
+* the `<mvc:*` XML configuration namespace for Spring MVC is now deprecated in favor of the Java configuration variant. There are no plans yet for removing it completely but XML configuration will not be updated to follow the Java configuration model. Other namespaces (like `<bean>`) are NOT deprecated.
+* The Kotlin team has shared there intention to remove the JSR 223 support in a future Kotlin 2.x release. As a result, Kotlin scripts template support in Spring has been deprecated. 
+
 ### Null Safety
 
 The Spring Framework codebase has been updated to use [JSpecify annotations](https://jspecify.dev/docs/user-guide/) instead of Spring null-safety annotations with JSR 305 semantics.
