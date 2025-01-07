@@ -19,6 +19,10 @@ Several deprecated classes, constructors, and methods have been removed across t
 
 6.2 comes with a slightly revised autowiring algorithm where among a set of candidate beans that match by type, parameter name matches and `@Qualifier("...")` matches (against the target bean name) overrule `@jakarta.annotation.Priority` ranking whereas they were previously checked the other way around. That said, since we do not recommend mixing and matching those qualification mechanisms and generally do not recommend `@Priority` for identifying single candidates (rather just for ranking multiple candidates in an injected collection), we do not expect common regressions here. Note that `@Primary` beans always come first (and as a side note, 6.2 introduces the notion of `@Fallback` beans as well).
 
+The core container will now consistently reject invalid `@Configuration` class setups, For example:
+* a `@Bean` method that declares a `void` return type
+* a `@Bean` method that is also annotated with `@Autowired`
+
 6.2 also comes with deeper generic type matching. If an injection point that previously matched does not match anymore, double-check your generic signatures at that injection point (e.g. your constructor argument) and for the bean type on the bean definition (e.g. the return type of your `@Bean` method). Spring is effectively less lenient in accepting fallback matches now, insisting on the resolvable part of the type signature to match even if the remaining part is leniently accepted with unresolvable type variables or wildcards.
 
 Component scanning happens early in the `BeanFactory` initialization and, as such, is not suitable to be guarded by a condition that is evaluated late. We now fail hard if you use `@ComponentScan` with a `REGISTER_BEAN` condition (such as Spring Boot's `@ConditionalOnBean`).
