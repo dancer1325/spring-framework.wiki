@@ -28,7 +28,7 @@ The core container will now consistently reject invalid `@Configuration` class s
 Component scanning happens early in the `BeanFactory` initialization and, as such, is not suitable to be guarded by a condition that is evaluated late. We now fail hard if you use `@ComponentScan` with a `REGISTER_BEAN` condition (such as Spring Boot's `@ConditionalOnBean`).
 
 We've made it clearer that bean definition overriding is discouraged in production code, and the container now logs each override at `INFO` level. While not recommended, you can silence those logs by setting the `allowBeanDefinitionOverriding` flag to `true` on the bean factory or application context before it is refreshed.
-         
+
 ### Property Placeholder Resolution
 
 The parser for property placeholders has been completely rewritten to be as lenient as possible.
@@ -87,7 +87,7 @@ There are corner cases where you’d like to retain the original value rather th
 Spring Framework 6.2 allows you to escape a placeholder using a configurable escape character (backslash by default).
 Taking our previous example, `"Customer \${customer.name}"` resolves now to  `"Customer ${customer.name}"`.
 
-Note that the backslash must be doubled in configuration properties. 
+Note that the backslash must be doubled in configuration properties.
 
 The escaping applies to the separator as well, see the "Property Placeholder Resolution" section above.
 
