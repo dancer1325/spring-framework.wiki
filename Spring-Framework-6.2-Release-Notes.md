@@ -40,6 +40,8 @@ Placeholder keys that have the `:` character in them need to be escaped if a lit
 For instance, if a property source can resolve `sub://host` to `example.com`, the placeholder should be written as `${sub\://host}` (assuming `\` being configured as the escape character).
 Note that the backslash must be doubled in configuration properties.
 
+If you can control the keys, we strongly encourage you to migrate to a format where `:` isn't used as part of the key.
+
 
 ### Spring Expression Language (SpEL)
 
