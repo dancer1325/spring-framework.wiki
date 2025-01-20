@@ -42,12 +42,7 @@ Many other APIs and features were removed as part of [#33809](https://github.com
 
 ### Null Safety
 
-The Spring Framework codebase has been updated to use [JSpecify annotations](https://jspecify.dev/docs/user-guide/) instead of Spring null-safety annotations with JSR 305 semantics.
-
-JSpecify provides signficant enhancements such as properly defined specifications, a canonical dependency with no split-package issue, better tooling and Kotlin integration and the capability to specify generic type, array and varargs element null-safety.
-
-A key difference is that Spring null-safety annotations, following JSR 305 semantics, apply to fields, parameters and return values, while JSpecify annotations apply to the use of types. For more on this, [check out the revisited "Null Safety" section of our reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/null-safety.html).
-
+Spring nullness annotations with JSR 305 semantics are deprecated in favor of [JSpecify annotations](https://jspecify.dev/docs/user-guide/). The Spring Framework codebase has been migrated to Specify and now specifies the nullness of array/vararg elements and generic types. You can find more details on how to migrate in [this dedicated section of the reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/null-safety.html#null-safety-migrating).
 
 ### GraalVM Native applications
 
@@ -79,3 +74,7 @@ More details on the related changes in [#33847](https://github.com/spring-projec
 
 
 ## New and Noteworthy
+
+### Null Safety
+
+The Spring Framework codebase is annotated with [JSpecify](https://jspecify.dev/docs/start-here/) annotations to declare the nullness of APIs, fields and related type usages. JSpecify provides significant enhancements compared to the previous JSR 305 based arrangement, such as properly defined specifications, a canonical dependency with no split-package issue, better tooling, better Kotlin integration and the capability to specify generic type, array and vararg elements nullness. Using JSpecify annotations is also recommended for Spring-based applications. For more on this, [check out the revisited "Null Safety" section of our reference documentation](https://docs.spring.io/spring-framework/reference/7.0-SNAPSHOT/core/null-safety.html).
