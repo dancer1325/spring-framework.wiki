@@ -38,7 +38,11 @@ A typical placeholder can be described as `${key:default}` where `default` is ev
 Placeholder keys that have the `:` character in them need to be escaped if a literal resolution is expected.
 
 For instance, if a property source can resolve `sub://host` to `example.com`, the placeholder should be written as `${sub\://host}` (assuming `\` being configured as the escape character).
-Note that the backslash must be doubled in configuration properties.
+Note that the backslash must be doubled in configuration properties:
+
+```shell
+my.host=${sub\\://host}
+```
 
 If you can control the keys, we strongly encourage you to migrate to a format where `:` isn't used as part of the key.
 
@@ -53,13 +57,13 @@ The behavior of the  `RestClient` API has been changed to better align with othe
 Previously, writing the following would "fire and forget" an HTTP request and would leave observation scopes hanging:
 
 ```java
-ResponseSpec spec = restClient.get()/uri("/spring").retrieve();
+ResponseSpec spec = restClient.get().uri("/spring").retrieve();
 ```
 
 As of 6.2, this is now a no-op and applications must invoke a terminal operation on the `ResponseSpec` to have any side effect. For the previous case, developers will need to update their code to:
 
 ```java
-ResponseEntity<Void> response = restClient.get()/uri("/spring").retrieve().toBodilessEntity();
+ResponseEntity<Void> response = restClient.get().uri("/spring").retrieve().toBodilessEntity();
 ```
 
 ### Web Applications
