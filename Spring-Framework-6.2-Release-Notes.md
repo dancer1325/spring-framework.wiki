@@ -46,6 +46,7 @@ my.host=${sub\\://host}
 
 If you can control the keys, we strongly encourage you to migrate to a format where `:` isn't used as part of the key.
 
+As of 6.2, the placeholder can also be escaped, e.g. `This is a \\${test}!` evaluates to `This is ${test}!` in case you need to use the placeholder syntax literally. If you used the escaped character right before the placeholder, you will need to modify your configuration structure to move `\\` in the value itself.
 
 ### Spring Expression Language (SpEL)
 
